@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#001725">
+  <title>Linha do tempo | Expedição Além da Órbita</title>
+  <link rel="preload" href="assets/fundo-exposicao.webp" as="image">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="icone-audio" viewBox="0 0 44 40"><path d="M5 14H12L20 8V32L12 26H5Z"/><path d="M26 13Q36 20 26 27"/><path d="M31 7Q48 20 31 33"/></symbol>
+    <symbol id="icone-imagem" viewBox="0 0 44 40"><rect x="3" y="6" width="38" height="29" rx="3"/><circle cx="29" cy="14" r="3"/><path d="M7 30L17 19L24 25L30 19L38 30"/></symbol>
+    <symbol id="icone-video" viewBox="0 0 44 40"><rect x="3" y="6" width="38" height="29" rx="4"/><path class="preenchido" d="M18 13L30 20.5L18 28Z"/></symbol>
+    <symbol id="icone-fechar" viewBox="0 0 44 44"><path d="M10 10L34 34M34 10L10 34"/></symbol>
+    <symbol id="icone-anterior" viewBox="0 0 44 44"><path d="M27 9L14 22L27 35"/></symbol>
+    <symbol id="icone-proximo" viewBox="0 0 44 44"><path d="M17 9L30 22L17 35"/></symbol>
+    <symbol id="icone-play" viewBox="0 0 44 44"><path class="preenchido" d="M15 9L34 22L15 35Z"/></symbol>
+    <symbol id="icone-pause" viewBox="0 0 44 44"><path d="M15 9V35M29 9V35"/></symbol>
+    <symbol id="icone-voltar" viewBox="0 0 44 44"><path d="M38 22H8M19 11L8 22L19 33"/></symbol>
+    <symbol id="icone-seta" viewBox="0 0 60 30"><path d="M2 15H56M44 4L56 15L44 26"/></symbol>
+    <symbol id="icone-info" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><path d="M22 20V31M22 13V14"/></symbol>
+    <symbol id="icone-ampliar" viewBox="0 0 44 44"><path d="M8 16V8H16M28 8H36V16M36 28V36H28M16 36H8V28"/></symbol>
+    <symbol id="icone-onda" viewBox="0 0 120 120"><path class="onda-ciano" d="M24 46V74M40 30V90M76 30V90M92 46V74"/><path class="onda-dourada" d="M58 18V102"/></symbol>
+    <symbol id="icone-fones" viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="140" class="fones-aro"/>
+      <circle cx="150" cy="150" r="122" class="fones-aro"/>
+      <path d="M60 143V113C60 56 102 18 150 18C198 18 240 56 240 113V143" class="fones-arco"/>
+      <rect x="44" y="131" width="42" height="91" rx="18" transform="rotate(-8 65 176)" class="fones-concha"/>
+      <rect x="214" y="131" width="42" height="91" rx="18" transform="rotate(8 235 176)" class="fones-concha"/>
+      <path d="M119 149V168M135 135V182M150 120V193M165 136V179M181 149V167" class="fones-onda"/>
+    </symbol>
+  </svg>
+
+  <img class="fundo" src="assets/fundo-exposicao.webp" alt="">
+
+  <main class="palco">
+
+    <section class="tela tela-descanso" id="tela-descanso" hidden>
+      <img class="cosmonauta" src="assets/cosmonauta.webp" alt="">
+      <div class="descanso-chamada">
+        <img class="lettering" src="assets/lettering-expedicao.webp" alt="Expedição Além da Órbita: a história da exploração espacial">
+        <button class="botao-explorar" type="button" data-acao="explorar">
+          <img src="assets/botao-toque-para-explorar.webp" alt="Toque para explorar">
+        </button>
+      </div>
+    </section>
+
+    <section class="tela tela-fones" id="tela-fones" hidden>
+      <div class="painel painel-fones">
+        <p class="sobretitulo marca-canto">Expedição Além da Órbita</p>
+        <div class="fones-corpo">
+          <div>
+            <p class="rotulo-dourado">Antes de começar</p>
+            <h1 class="titulo-grande">Coloque os <span class="destaque">fones de ouvido</span></h1>
+            <p class="fones-texto">A narração acompanha os acontecimentos da linha do tempo. Coloque os fones para aproveitar a experiência.</p>
+          </div>
+          <svg class="fones-icone" aria-hidden="true"><use href="#icone-fones"/></svg>
+        </div>
+        <div class="fones-acoes">
+          <button class="botao-principal" type="button" data-acao="continuar">
+            Continuar <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+          </button>
+          <button class="botao-link" type="button" data-acao="continuar-sem-audio">Continuar sem áudio</button>
+        </div>
+        <span class="canto-dourado" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="tela tela-escolha" id="tela-escolha" hidden>
+      <div class="coluna">
+        <p class="sobretitulo">Expedição Além da Órbita</p>
+        <h1 class="titulo-capsula">Escolha uma <span class="destaque">cápsula</span></h1>
+        <div class="escolha-lista" id="escolha-lista"></div>
+      </div>
+    </section>
+
+    <section class="tela tela-timeline" id="tela-timeline" hidden>
+      <div class="coluna">
+        <header class="timeline-cabecalho">
+          <button class="botao-icone botao-trocar-capsula" type="button" data-acao="trocar-capsula" aria-label="Escolher outra cápsula" hidden>
+            <svg aria-hidden="true"><use href="#icone-anterior"/></svg>
+          </button>
+          <div>
+            <p class="selo" id="timeline-selo"></p>
+            <h1 class="titulo-capsula" id="timeline-titulo"></h1>
+          </div>
+        </header>
+        <div class="faixa-instrucao">
+          <svg class="icone-info" aria-hidden="true"><use href="#icone-info"/></svg>
+          <span>Toque em um acontecimento para explorar</span>
+          <span class="faixa-deslize"><svg aria-hidden="true"><use href="#icone-seta"/></svg> Deslize para navegar</span>
+        </div>
+      </div>
+      <div class="timeline">
+        <button class="botao-navegar" type="button" data-acao="rolar-anterior" aria-label="Acontecimentos anteriores">
+          <svg aria-hidden="true"><use href="#icone-anterior"/></svg>
+        </button>
+        <div class="timeline-trilho" id="timeline-trilho">
+          <ol class="timeline-marcos" id="timeline-marcos"></ol>
+        </div>
+        <button class="botao-navegar" type="button" data-acao="rolar-proximo" aria-label="Próximos acontecimentos">
+          <svg aria-hidden="true"><use href="#icone-proximo"/></svg>
+        </button>
+      </div>
+      <div class="coluna">
+        <p class="faixa-nota" id="timeline-nota" hidden>
+          <svg class="icone-info" aria-hidden="true"><use href="#icone-info"/></svg>
+          Todos os marcos têm áudio. Imagens e vídeos aparecem quando disponíveis.
+        </p>
+      </div>
+    </section>
+
+    <div class="sobreposicao" id="popup" hidden>
+      <article class="janela janela-popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
+        <header class="janela-topo">
+          <p class="selo selo-pequeno" id="popup-selo"></p>
+          <p class="rotulo-ciano">Detalhes do acontecimento</p>
+          <button class="botao-fechar" type="button" data-acao="fechar-popup" aria-label="Fechar">
+            <svg aria-hidden="true"><use href="#icone-fechar"/></svg>
+          </button>
+        </header>
+        <div class="popup-corpo">
+          <div class="popup-conteudo">
+            <div class="popup-titulo-linha">
+              <p class="popup-ano" id="popup-ano"></p>
+              <h2 class="popup-titulo" id="popup-titulo"></h2>
+            </div>
+            <p class="rotulo-ciano rotulo-sublinhado">O que aconteceu</p>
+            <div class="popup-texto" id="popup-texto"></div>
+          </div>
+          <aside class="popup-midias" id="popup-midias">
+            <p class="rotulo-ciano">Mídias <small>disponíveis</small></p>
+            <button class="botao-midia" type="button" data-acao="abrir-audio" id="botao-audio">
+              <svg class="icone-dourado" aria-hidden="true"><use href="#icone-audio"/></svg> Áudio
+            </button>
+            <button class="botao-midia" type="button" data-acao="abrir-imagem" id="botao-imagem">
+              <svg aria-hidden="true"><use href="#icone-imagem"/></svg> Imagem
+            </button>
+            <button class="botao-midia" type="button" data-acao="abrir-video" id="botao-video">
+              <svg aria-hidden="true"><use href="#icone-video"/></svg> Vídeo
+            </button>
+          </aside>
+        </div>
+        <footer class="janela-rodape">Toque no X para voltar à linha do tempo</footer>
+      </article>
+    </div>
+
+    <div class="sobreposicao" id="player-audio" hidden>
+      <article class="janela janela-midia janela-audio" role="dialog" aria-modal="true" aria-labelledby="audio-titulo">
+        <header class="janela-midia-topo">
+          <div>
+            <p class="sobretitulo marca-canto">Expedição Além da Órbita</p>
+            <p class="rotulo-dourado" id="audio-rotulo"></p>
+            <h2 class="midia-titulo" id="audio-titulo"></h2>
+            <p class="midia-subtitulo">Narração do Comandante</p>
+          </div>
+          <svg class="audio-onda" aria-hidden="true"><use href="#icone-onda"/></svg>
+          <button class="botao-fechar" type="button" data-acao="fechar-midia" aria-label="Fechar">
+            <svg aria-hidden="true"><use href="#icone-fechar"/></svg>
+          </button>
+        </header>
+        <div class="audio-controles">
+          <button class="botao-tocar" type="button" data-acao="alternar-audio" aria-label="Tocar">
+            <svg aria-hidden="true"><use href="#icone-play"/></svg>
+          </button>
+          <div>
+            <p class="audio-chamada">Ouça a história deste acontecimento.</p>
+            <p class="audio-situacao" id="audio-situacao">Toque para ouvir.</p>
+          </div>
+        </div>
+        <div class="progresso" id="audio-progresso"><div class="progresso-trilha"><div class="progresso-feito"></div><div class="progresso-pino"></div></div></div>
+        <div class="tempos"><span id="audio-tempo">00:00</span><span id="audio-duracao">--:--</span></div>
+        <footer class="janela-midia-rodape">
+          <button class="botao-secundario" type="button" data-acao="fechar-midia">
+            <svg aria-hidden="true"><use href="#icone-voltar"/></svg> Voltar ao evento
+          </button>
+        </footer>
+        <span class="canto-dourado" aria-hidden="true"></span>
+        <audio id="audio" preload="none"></audio>
+      </article>
+    </div>
+
+    <div class="sobreposicao" id="visualizador-imagem" hidden>
+      <article class="janela janela-midia janela-imagem" role="dialog" aria-modal="true" aria-labelledby="imagem-titulo">
+        <header class="janela-midia-topo">
+          <div>
+            <p class="sobretitulo marca-canto">Expedição Além da Órbita</p>
+            <p class="rotulo-dourado" id="imagem-rotulo"></p>
+            <h2 class="midia-titulo" id="imagem-titulo"></h2>
+          </div>
+          <button class="botao-fechar" type="button" data-acao="fechar-midia" aria-label="Fechar">
+            <svg aria-hidden="true"><use href="#icone-fechar"/></svg>
+          </button>
+        </header>
+        <div class="moldura-midia moldura-imagem">
+          <img id="imagem-atual" alt="">
+          <p class="imagem-contador" id="imagem-contador"></p>
+          <button class="botao-navegar botao-imagem-anterior" type="button" data-acao="imagem-anterior" aria-label="Imagem anterior">
+            <svg aria-hidden="true"><use href="#icone-anterior"/></svg>
+          </button>
+          <button class="botao-navegar botao-imagem-proxima" type="button" data-acao="imagem-proxima" aria-label="Próxima imagem">
+            <svg aria-hidden="true"><use href="#icone-proximo"/></svg>
+          </button>
+          <button class="botao-icone botao-ampliar" type="button" data-acao="ampliar" aria-label="Ampliar">
+            <svg aria-hidden="true"><use href="#icone-ampliar"/></svg>
+          </button>
+        </div>
+        <footer class="janela-midia-rodape">
+          <div>
+            <p class="rotulo-dourado" id="imagem-legenda-titulo"></p>
+            <p class="midia-legenda" id="imagem-legenda"></p>
+          </div>
+          <button class="botao-secundario" type="button" data-acao="fechar-midia">
+            <svg aria-hidden="true"><use href="#icone-voltar"/></svg> Voltar ao evento
+          </button>
+        </footer>
+      </article>
+    </div>
+
+    <div class="sobreposicao" id="player-video" hidden>
+      <article class="janela janela-midia janela-video" role="dialog" aria-modal="true" aria-labelledby="video-titulo">
+        <header class="janela-midia-topo">
+          <div>
+            <p class="sobretitulo marca-canto">Expedição Além da Órbita</p>
+            <p class="rotulo-dourado" id="video-rotulo"></p>
+            <h2 class="midia-titulo" id="video-titulo"></h2>
+          </div>
+          <p class="video-legenda" id="video-legenda"></p>
+          <button class="botao-fechar" type="button" data-acao="fechar-midia" aria-label="Fechar">
+            <svg aria-hidden="true"><use href="#icone-fechar"/></svg>
+          </button>
+        </header>
+        <div class="moldura-midia moldura-video">
+          <video id="video" playsinline preload="metadata"></video>
+          <p class="video-indisponivel" id="video-indisponivel" hidden>Vídeo indisponível no momento.</p>
+        </div>
+        <div class="video-controles">
+          <button class="botao-tocar" type="button" data-acao="alternar-video" aria-label="Tocar">
+            <svg aria-hidden="true"><use href="#icone-play"/></svg>
+          </button>
+          <span id="video-tempo">00:00</span>
+          <div class="progresso" id="video-progresso"><div class="progresso-trilha"><div class="progresso-feito"></div><div class="progresso-pino"></div></div></div>
+          <span id="video-duracao">--:--</span>
+          <button class="botao-icone" type="button" data-acao="ampliar" aria-label="Ampliar">
+            <svg aria-hidden="true"><use href="#icone-ampliar"/></svg>
+          </button>
+          <button class="botao-secundario" type="button" data-acao="fechar-midia">
+            <svg aria-hidden="true"><use href="#icone-voltar"/></svg> Voltar
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <p class="aviso-girar">Gire o aparelho para explorar a linha do tempo.</p>
+  </main>
+
+  <script src="jogo.js"></script>
+</body>
+</html>

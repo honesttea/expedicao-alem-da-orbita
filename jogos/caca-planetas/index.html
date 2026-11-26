@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#050b1a">
+  <title>Caça-planetas | Expedição Além da Órbita</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="icone-estrela" viewBox="0 0 24 24"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></symbol>
+    <symbol id="icone-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="icone-girar" viewBox="0 0 32 24"><ellipse cx="16" cy="12" rx="14" ry="5.5"/><path d="M25 4.5l4 2.5-4 2.5M7 14.5l-4 2.5 4 2.5"/><path d="M16 2v20" stroke-dasharray="2 3"/></symbol>
+    <symbol id="icone-satelite" viewBox="0 0 48 32"><rect x="1" y="7" width="13" height="18" rx="1.5"/><path d="M1 16h13M7.5 7v18"/><rect x="34" y="7" width="13" height="18" rx="1.5"/><path d="M34 16h13M40.5 7v18"/><rect x="17" y="10" width="14" height="12" rx="2"/><circle cx="24" cy="16" r="2.5"/><path d="M14 16h3M31 16h3M24 10V3M21 4l3-3 3 3"/></symbol>
+  </svg>
+
+  <canvas class="fundo" id="fundo-ceu" aria-hidden="true"></canvas>
+
+  <div class="palco">
+    <header class="cabecalho">
+      <button class="logo" type="button" data-acao="pedir-reinicio" aria-label="Caça-planetas: voltar ao início">
+        <svg class="logo-icone" viewBox="0 0 64 40" aria-hidden="true">
+          <defs>
+            <radialGradient id="logo-brilho">
+              <stop offset="0.35" stop-color="#f6c76a" stop-opacity="0.75"/>
+              <stop offset="1" stop-color="#f6c76a" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="logo-sol" cx="0.4" cy="0.38" r="0.65">
+              <stop offset="0" stop-color="#fff4c8"/>
+              <stop offset="0.45" stop-color="#f8c55a"/>
+              <stop offset="1" stop-color="#e07f1c"/>
+            </radialGradient>
+            <radialGradient id="logo-planeta" cx="0.35" cy="0.32" r="0.75">
+              <stop offset="0" stop-color="#e3f9ff"/>
+              <stop offset="0.5" stop-color="#63d3e8"/>
+              <stop offset="1" stop-color="#1b5f7c"/>
+            </radialGradient>
+          </defs>
+          <circle class="logo-brilho" cx="32" cy="20" r="11" fill="url(#logo-brilho)"/>
+          <circle cx="32" cy="20" r="6" fill="url(#logo-sol)"/>
+          <ellipse class="logo-orbita" cx="32" cy="20" rx="29.5" ry="13.5"/>
+          <!-- O planeta percorre a elipse no sentido horário: embaixo é a frente (maior), em cima é o fundo (menor). -->
+          <g>
+            <animateMotion dur="10s" repeatCount="indefinite" path="M61.5 20A29.5 13.5 0 1 1 2.5 20A29.5 13.5 0 1 1 61.5 20"/>
+            <g>
+              <animateTransform attributeName="transform" type="scale" dur="10s" repeatCount="indefinite"
+                values="1;1.2;1;0.78;1" keyTimes="0;0.25;0.5;0.75;1"
+                calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+              <circle r="4.2" fill="url(#logo-planeta)"/>
+            </g>
+          </g>
+        </svg>
+        <span class="logo-nome">Caça-planetas</span>
+      </button>
+    </header>
+
+    <section class="sistema" id="sistema" aria-label="Sistema Solar">
+      <svg class="orbitas" id="orbitas" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <!-- A parte de baixo da órbita é a frente: mais clara. A de cima é o fundo: some aos poucos. -->
+          <linearGradient id="orbita-linha" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9fc4ff" stop-opacity="0.1"/>
+            <stop offset="0.5" stop-color="#a9d2ff" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="#c4ecff" stop-opacity="0.6"/>
+          </linearGradient>
+          <linearGradient id="orbita-halo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5aa8ff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#63d3e8" stop-opacity="0.12"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="corpos" id="corpos"></div>
+    </section>
+
+    <canvas class="camada-esferas" id="camada-esferas" aria-hidden="true"></canvas>
+
+    <section class="tela tela-inicio" id="tela-inicio" hidden>
+      <div class="coluna-direita">
+        <div class="painel">
+          <p class="rotulo">Sua jornada começa aqui</p>
+          <h1 class="titulo">O universo está à sua <span class="destaque">espera.</span></h1>
+          <p class="texto">Investigue os planetas, descubra curiosidades e encontre as respostas para cinco charadas espaciais.</p>
+          <p class="meta">
+            <svg aria-hidden="true"><use href="#icone-satelite"/></svg>
+            <span id="inicio-meta"></span>
+          </p>
+          <button class="botao botao-principal" type="button" data-acao="abrir-briefing">
+            Começar a caça <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+          </button>
+        </div>
+        <div class="painel painel-contador" id="contador-do-dia" hidden>
+          <p class="rotulo">Descobertas de hoje</p>
+          <p class="contador-valor" id="contador-valor"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela tela-briefing" id="tela-briefing" hidden>
+      <div class="painel painel-largo">
+        <p class="rotulo">Bem-vindo a bordo, tripulante</p>
+        <h1 class="titulo titulo-grande">Sua missão <span class="destaque">começa aqui.</span></h1>
+        <p class="texto texto-forte">Você vai receber cinco charadas.</p>
+        <p class="texto">Para cada uma, encontre o planeta que responde. Toque nos planetas e investigue suas curiosidades. Quando tiver certeza, confirme sua descoberta.</p>
+        <div class="painel-rodape">
+          <p class="numero-destaque"><strong id="briefing-quantidade">05</strong><span>Descobertas<small>em uma missão</small></span></p>
+          <button class="botao botao-principal" type="button" data-acao="iniciar-missao">
+            Começar a caça <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela tela-charada" id="tela-charada" hidden>
+      <div class="coluna-direita">
+        <div class="painel">
+          <p class="rotulo">Investigação em andamento</p>
+          <p class="contagem"><strong id="charada-numero">01</strong> / <span id="charada-total">05</span></p>
+          <h1 class="titulo titulo-charada" id="charada-texto"></h1>
+          <p class="texto" id="charada-complemento"></p>
+          <div class="aviso-radar" id="aviso-radar" hidden>
+            <p class="rotulo">Radares detectaram um sinal</p>
+            <p>Procure o corpo celeste que está brilhando.</p>
+          </div>
+          <p class="placar">
+            <svg aria-hidden="true"><use href="#icone-estrela"/></svg>
+            <span id="charada-estrelas"></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela tela-destaque tela-ficha" id="tela-ficha" hidden>
+      <div class="area-destaque area-giravel">
+        <span class="esfera-destaque" id="ficha-esfera"></span>
+        <p class="dica-giro" id="ficha-dica-giro">
+          <svg aria-hidden="true"><use href="#icone-girar"/></svg>
+          Arraste para girar
+        </p>
+      </div>
+      <div class="coluna-info">
+        <p class="rotulo">Arquivo dos corpos celestes</p>
+        <h1 class="nome-corpo" id="ficha-nome"></h1>
+        <p class="tipo-corpo" id="ficha-tipo"></p>
+        <div class="dados" id="ficha-dados"></div>
+        <p class="rotulo">O que você precisa saber</p>
+        <ul class="curiosidades" id="ficha-curiosidades"></ul>
+        <div class="comparacoes" id="ficha-comparacoes">
+          <div class="caixa caixa-com-grafico caixa-mochila">
+            <div class="caixa-texto">
+              <p class="rotulo">Na sua mochila</p>
+              <p class="caixa-valor" id="ficha-mochila"></p>
+              <p class="caixa-nota">Uma mochila de 5 kg na Terra</p>
+            </div>
+            <!-- Balança de ponteiro de 0 a 15 kg; as marcas são geradas pelo jogo.js. -->
+            <svg class="balanca" id="balanca" viewBox="0 0 120 72" aria-hidden="true">
+              <path class="balanca-trilho" d="M10 62A50 50 0 0 1 110 62"/>
+              <g id="balanca-marcas"></g>
+              <g class="balanca-ponteiro" id="balanca-ponteiro">
+                <path d="M60 62L60 18"/>
+                <circle cx="60" cy="62" r="4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="caixa caixa-com-grafico caixa-salto">
+            <div class="caixa-texto">
+              <p class="rotulo">No seu salto</p>
+              <p class="caixa-valor" id="ficha-salto"></p>
+              <p class="caixa-nota">Comparado a um salto na Terra</p>
+            </div>
+            <!-- Altura do salto: a barra da Terra é a referência; a do corpo é proporcional. -->
+            <svg class="grafico-salto" viewBox="0 0 120 72" aria-hidden="true">
+              <line class="salto-chao" x1="18" y1="60" x2="102" y2="60"/>
+              <line class="salto-referencia" id="salto-referencia" x1="18" y1="45" x2="102" y2="45"/>
+              <rect class="salto-barra salto-barra-terra" id="salto-barra-terra" x="34" y="45" width="18" height="15" rx="2"/>
+              <rect class="salto-barra salto-barra-corpo" id="salto-barra-corpo" x="68" y="45" width="18" height="15" rx="2"/>
+              <path class="salto-seta" id="salto-seta" d="M77 3L72 9M77 3L82 9" hidden/>
+              <text class="salto-rotulo terra" x="43" y="70">TERRA</text>
+              <text class="salto-rotulo" id="salto-rotulo-corpo" x="77" y="70"></text>
+            </svg>
+          </div>
+        </div>
+        <p class="missoes"><span>Missões que visitaram:</span> <span id="ficha-missoes"></span></p>
+        <div class="acoes">
+          <button class="botao botao-secundario" type="button" data-acao="fechar-ficha">Fechar</button>
+          <button class="botao botao-principal" type="button" data-acao="confirmar-descoberta" id="botao-confirmar">É este! Confirmar descoberta</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela tela-destaque tela-erro" id="tela-erro" hidden>
+      <div class="area-destaque"><span class="esfera-destaque" id="erro-esfera"></span></div>
+      <div class="coluna-info">
+        <div class="painel">
+          <p class="rotulo">Investigação em andamento</p>
+          <h1 class="titulo">Ainda não é este, <span class="destaque">tripulante.</span></h1>
+          <p class="texto"><span id="erro-conheceu"></span> Investigar também é descobrir.</p>
+          <div class="caixa caixa-pista">
+            <p class="rotulo" id="erro-pista-rotulo"></p>
+            <p id="erro-pista"></p>
+          </div>
+          <button class="botao botao-principal" type="button" data-acao="voltar-para-charada">
+            Continuar a caça <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tela tela-destaque tela-descoberta" id="tela-descoberta" hidden>
+      <div class="area-destaque"><span class="esfera-destaque" id="descoberta-esfera"></span></div>
+      <div class="coluna-info">
+        <p class="rotulo">Carimbo no passaporte</p>
+        <h1 class="titulo titulo-grande">Descoberta <span class="destaque">confirmada!</span></h1>
+        <p class="texto texto-forte" id="descoberta-encontrou"></p>
+        <p class="texto" id="descoberta-frase"></p>
+        <div class="estrelas estrelas-grandes" id="descoberta-estrelas"></div>
+        <p class="rotulo rotulo-claro" id="descoberta-ganho"></p>
+        <button class="botao botao-principal" type="button" data-acao="seguir-depois-da-descoberta" id="botao-seguir">
+          Próxima charada <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="tela tela-passaporte" id="tela-passaporte" hidden>
+      <div class="passaporte">
+        <div class="passaporte-pagina">
+          <h1 class="passaporte-titulo">Passaporte <small>do Sistema Solar</small></h1>
+          <div class="carimbos" id="passaporte-carimbos"></div>
+        </div>
+        <div class="passaporte-pagina passaporte-resultado">
+          <p class="rotulo">Resultado da missão</p>
+          <h2 class="titulo">Missão cumprida!</h2>
+          <p class="pontuacao"><strong id="passaporte-estrelas"></strong> <span>estrelas</span></p>
+          <div class="estrelas" id="passaporte-icones"></div>
+          <p class="classificacao" id="passaporte-classificacao"></p>
+          <p class="texto" id="passaporte-mensagem"></p>
+          <div class="acoes">
+            <button class="botao botao-principal" type="button" data-acao="iniciar-missao">
+              Nova missão <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+            </button>
+            <button class="botao botao-escuro" type="button" data-acao="voltar-ao-inicio">Encerrar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p class="credito">Texturas: Solar System Scope (CC BY 4.0) · Plutão: NASA/JHUAPL/SwRI</p>
+    </footer>
+  </div>
+
+  <div class="sobreposicao" id="confirmar-reinicio" hidden>
+    <div class="painel painel-dialogo" role="alertdialog" aria-modal="true" aria-labelledby="reinicio-titulo">
+      <h2 class="titulo" id="reinicio-titulo">Recomeçar do início?</h2>
+      <p class="texto">A missão atual e as estrelas serão zeradas.</p>
+      <div class="acoes">
+        <button class="botao botao-secundario" type="button" data-acao="cancelar-reinicio">Continuar a missão</button>
+        <button class="botao botao-principal" type="button" data-acao="voltar-ao-inicio">Recomeçar</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="aviso-girar">Gire o aparelho para jogar o Caça-planetas.</p>
+
+  <script src="fundo.js"></script>
+  <script src="esferas.js"></script>
+  <script src="jogo.js"></script>
+</body>
+</html>

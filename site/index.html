@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Expedição Além da Órbita</title>
+  <link rel="icon" href="../identidade/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../identidade/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="fundo" aria-hidden="true">
+    <div class="nebulosa-estatica"></div>
+    <canvas class="nebulosa" id="nebulosa"></canvas>
+    <canvas class="estrelas" id="estrelas"></canvas>
+  </div>
+
+  <!-- Link do Sympla pendente: ao receber, trocar o href e acrescentar target="_blank" rel="noopener". -->
+  <a class="botao-ingresso" href="#" data-umami-event="retirar-ingresso">Retire já seu ingresso!</a>
+
+  <main>
+    <section class="abertura" id="abertura">
+      <div class="abertura__palco">
+        <h1 class="marca">
+          <span class="marca__conteudo">
+            <img class="logo" src="../identidade/logo/logo.svg" alt="Expedição Além da Órbita">
+          </span>
+        </h1>
+        <p class="abertura__dica"><span>Role para explorar</span></p>
+      </div>
+    </section>
+
+    <!-- Texto baseado no briefing (seções 1 e 2). -->
+    <section class="apresentacao" id="apresentacao" aria-labelledby="apresentacao-titulo">
+      <div class="apresentacao__texto">
+        <p class="apresentacao__rotulo">A missão</p>
+        <h2 class="apresentacao__titulo" id="apresentacao-titulo">Da Terra a Marte, e de volta</h2>
+        <p>A Expedição Além da Órbita é uma missão científica imersiva e gamificada, no Planetário de Brasília, que transforma cada visitante em tripulante.</p>
+        <p>Você viaja da corrida espacial à Base de Alcântara, enfrenta uma tempestade solar numa base em Marte, descobre como seria viver no planeta vermelho e recalibra a nave para voltar à Terra. Venha viver essa missão.</p>
+      </div>
+      <p class="apresentacao__chamada">
+        <span class="apresentacao__chamada-titulo">Conheça as atrações</span>
+        <span>e jogue antes de embarcar</span>
+      </p>
+    </section>
+
+    <section class="trajetoria" id="trajetoria" aria-label="Atrações do evento">
+      <svg class="trajetoria__linha" aria-hidden="true">
+        <defs>
+          <linearGradient id="gradiente-da-trajetoria" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color: var(--nebulosa-violeta); stop-opacity: 0" />
+            <stop offset="0.15" style="stop-color: var(--nebulosa-violeta)" />
+            <stop offset="0.55" style="stop-color: var(--nebulosa-magenta)" />
+            <stop offset="0.74" style="stop-color: var(--nebulosa-verde-agua)" />
+            <stop offset="1" style="stop-color: var(--nebulosa-verde-agua); stop-opacity: 0" />
+          </linearGradient>
+        </defs>
+        <path class="trajetoria__caminho" />
+      </svg>
+      <div class="trajetoria__pontos"></div>
+    </section>
+
+    <section class="encerramento" id="encerramento" aria-labelledby="encerramento-titulo">
+      <div class="encerramento__conteudo">
+        <h2 class="encerramento__marca" id="encerramento-titulo">
+          <img class="logo encerramento__logo" src="../identidade/logo/logo.svg" alt="Expedição Além da Órbita">
+        </h2>
+        <p class="encerramento__chamada"><strong>Gostou?</strong> Venha visitar e viver essa experiência.</p>
+        <dl class="encerramento__informacoes">
+          <div>
+            <dt>Quando</dt>
+            <dd>A partir de 8 de dezembro de 2026</dd>
+          </div>
+          <div>
+            <dt>Onde</dt>
+            <dd>Planetário de Brasília</dd>
+          </div>
+          <div>
+            <dt>Entrada</dt>
+            <dd>Gratuita, mediante retirada de ingresso</dd>
+          </div>
+        </dl>
+        <!-- Link do Sympla pendente, como no botão fixo. -->
+        <a class="botao-principal encerramento__ingresso" href="#" data-umami-event="retirar-ingresso-final">Retire já seu ingresso!</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="painel" id="painel" aria-labelledby="painel-titulo">
+    <div class="painel__conteudo">
+      <button class="botao-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      <p class="painel__estacao"></p>
+      <h2 class="painel__titulo" id="painel-titulo"></h2>
+      <p class="painel__descricao"></p>
+      <button class="botao-principal painel__jogar" type="button">Jogar</button>
+    </div>
+  </dialog>
+
+  <dialog class="jogo" id="jogo" aria-label="Jogo">
+    <p class="jogo__carregando">Carregando</p>
+    <iframe class="jogo__quadro" src="about:blank" allow="autoplay; fullscreen"></iframe>
+    <button class="botao-fechar jogo__fechar" type="button" data-fechar aria-label="Fechar o jogo">×</button>
+  </dialog>
+</body>
+</html>

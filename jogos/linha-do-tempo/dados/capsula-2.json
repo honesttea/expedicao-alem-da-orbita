@@ -1,0 +1,161 @@
+{
+  "capsula": 2,
+  "titulo": "Programa espacial",
+  "titulo_destaque": "soviético",
+  "marcos": [
+    {
+      "id": "1957_sputnik_1",
+      "ano": "1957",
+      "titulo": "Sputnik 1",
+      "titulo_card": "Sputnik 1",
+      "texto": "4 de outubro de 1957. A União Soviética choca o mundo com o lançamento do Sputnik 1. Uma esfera de alumínio de 58 cm de diâmetro, pesando 83,6 kg, com quatro antenas de 2,4 metros. O satélite transmitiu sinais de rádio por 21 dias, até que suas baterias se esgotassem. Foi o primeiro objeto feito pelo homem a orbitar a Terra.",
+      "narracao": "O bipe do Sputnik era simples, mas seu significado era imenso. Ele dizia ao mundo: 'Nós chegamos primeiro.' E isso mudou tudo.",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1957_laika",
+      "ano": "1957",
+      "titulo": "Sputnik 2 e Laika",
+      "titulo_card": "Sputnik 2 e Laika",
+      "texto": "Em 3 de novembro de 1957, a União Soviética lança o Sputnik 2, levando a bordo a cadela Laika, o primeiro ser vivo a orbitar a Terra. Laika era uma cadelinha de rua de Moscou, escolhida por sua resistência. Infelizmente, o sistema de controle térmico falhou, e Laika morreu de estresse e superaquecimento poucas horas após o lançamento. A missão, porém, provou que um organismo vivo poderia sobreviver à decolagem e à microgravidade.",
+      "narracao": "Laika não voltou para casa. Mas ela nos mostrou que o espaço não era um lugar impossível para a vida. Seu sacrifício abriu caminho para todos os humanos que viriam depois.",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1959_luna_2",
+      "ano": "1959",
+      "titulo": "Luna 2",
+      "titulo_card": "Luna 2",
+      "texto": "Lançada em 12 de setembro de 1959, a sonda soviética Luna 2 atingiu a superfície da Lua em 14 de setembro de 1959. Foi o primeiro objeto construído por seres humanos a alcançar outro corpo celeste. A missão terminou com um impacto intencional, comprovando que era possível enviar sondas até a Lua.",
+      "narracao": "A Luna 2 não pousou suavemente, ela se chocou contra a superfície. Mas esse impacto foi um grito: 'Estamos aqui, e estamos indo além.'",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1959_luna_3",
+      "ano": "1959",
+      "titulo": "Luna 3",
+      "titulo_card": "Luna 3",
+      "texto": "Em 4 de outubro de 1959, exatamente dois anos após o Sputnik 1, a Luna 3 fotografa o lado oculto da Lua, revelando imagens nunca antes vistas pela humanidade. As fotografias eram granuladas, mas mostraram montanhas, crateras e um terreno muito diferente do lado visível.",
+      "narracao": "Ninguém sabia como era o outro lado da Lua. Até que os soviéticos mostraram. Foi como descobrir um novo continente.",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1961_yuri_gagarin",
+      "ano": "1961",
+      "titulo": "Yuri Gagarin",
+      "titulo_card": "Yuri Gagarin",
+      "texto": "12 de abril de 1961. Yuri Gagarin, aos 27 anos, a bordo da Vostok 1, torna-se o primeiro ser humano a viajar ao espaço. Em 89 minutos, ele completou uma órbita ao redor da Terra. Sua frase durante o voo, \"A Terra é azul... é maravilhosa!\", ecoou pelo mundo. Gagarin tornou-se um herói global.",
+      "narracao": "Gagarin era um homem simples, filho de camponeses, que voou para o espaço em uma cápsula apertada. Mas ele representava o sonho de milhões: que qualquer um poderia chegar lá.",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1963_valentina_tereshkova",
+      "ano": "1963",
+      "titulo": "Valentina Tereshkova",
+      "titulo_card": "Valentina Tereshkova",
+      "texto": "Em 16 de junho de 1963, Valentina Tereshkova, uma ex-operária de fábrica têxtil, torna-se a primeira mulher a viajar ao espaço. A bordo da Vostok 6, ela passou quase 3 dias em órbita, mais tempo do que todos os astronautas americanos combinados até então. Ela completou 48 órbitas ao redor da Terra.",
+      "narracao": "Tereshkova não foi apenas a primeira mulher no espaço. Ela foi a primeira pessoa a voar tão longe, por quase três dias. Enquanto os americanos estavam correndo para alcançar Gagarin, os soviéticos já estavam enviando mulheres.",
+      "audio": null,
+      "imagens": [],
+      "video": {
+        "arquivo": "midia/videos/capsula-2-valentina-tereshkova.mp4"
+      },
+      "tabela": null
+    },
+    {
+      "id": "1965_alexei_leonov",
+      "ano": "1965",
+      "titulo": "Alexei Leonov",
+      "titulo_card": "Alexei Leonov",
+      "texto": "Em 18 de março de 1965, o cosmonauta Alexei Leonov realiza a primeira caminhada espacial da história, a bordo da Voskhod 2. Ele passou 12 minutos e 9 segundos flutuando fora da nave. A missão foi extremamente arriscada: seu traje inflou no vácuo, dificultando o retorno à cápsula. Leonov sobreviveu por pouco.",
+      "narracao": "Leonov saiu da nave e olhou para o abismo. Ele viu a Terra de uma forma que ninguém jamais vira. E quase não voltou. Mas ele voltou, e isso mudou tudo.",
+      "audio": null,
+      "imagens": [],
+      "video": {
+        "arquivo": "midia/videos/capsula-2-alexei-leonov-voskhod-2.mp4"
+      },
+      "tabela": null
+    },
+    {
+      "id": "1966_luna_9",
+      "ano": "1966",
+      "titulo": "Luna 9",
+      "titulo_card": "Luna 9",
+      "texto": "Em 3 de fevereiro de 1966, a Luna 9 realiza o primeiro pouso suave na superfície lunar, transmitindo as primeiras imagens da paisagem lunar tiradas diretamente do solo. Foi uma vitória soviética em um momento em que os EUA estavam avançando rapidamente com o programa Apollo.",
+      "narracao": "Enquanto os americanos se preparavam para Apollo, os soviéticos estavam pousando na Lua sem tripulação. A corrida ainda estava aberta.",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1970_luna_16",
+      "ano": "1970",
+      "titulo": "Luna 16",
+      "titulo_card": "Luna 16",
+      "texto": "Em 24 de setembro de 1970, a Luna 16 retorna à Terra com 101 gramas de solo lunar coletado automaticamente. Foi a primeira missão a trazer amostras de outro corpo celeste sem tripulação, uma façanha técnica impressionante.",
+      "narracao": "Enquanto Apollo trazia astronautas, Luna trazia rochas. Ambas eram formas de trazer um pedaço da Lua de volta para casa.",
+      "audio": null,
+      "imagens": [],
+      "video": null,
+      "tabela": null
+    },
+    {
+      "id": "1971_salyut_1",
+      "ano": "1971",
+      "titulo": "Salyut 1",
+      "titulo_card": "Salyut 1",
+      "texto": "Em 19 de abril de 1971, a União Soviética lança a Salyut 1, a primeira estação espacial da história. Era um módulo de 20 metros de comprimento, com 15 toneladas. A primeira tripulação, a Soyuz 10, não conseguiu acoplar. A segunda tripulação, a Soyuz 11, passou 23 dias a bordo, mas morreu na reentrada devido a uma falha na válvula de pressão. A Salyut 1 foi um marco, mas também uma tragédia.",
+      "narracao": "A Salyut 1 mostrou que viver no espaço era possível. Mas também mostrou que o preço poderia ser alto. A lição foi dura, mas necessária.",
+      "audio": null,
+      "imagens": [],
+      "video": {
+        "arquivo": "midia/videos/capsula-2-salyut-1.mp4"
+      },
+      "tabela": null
+    },
+    {
+      "id": "1975_soyuz_apollo",
+      "ano": "1975",
+      "titulo": "Soyuz-Apollo",
+      "titulo_card": "Soyuz-Apollo",
+      "texto": "Em 17 de julho de 1975, uma nave Soyuz soviética acopla com uma nave Apollo americana, o primeiro encontro espacial entre as duas superpotências. Os astronautas Thomas Stafford e Alexei Leonov se cumprimentaram no espaço. Foi um momento simbólico de distensão durante a Guerra Fria.",
+      "narracao": "Naquele dia, o espaço deixou de ser um campo de batalha. Foi o primeiro passo para a cooperação que, décadas depois, construiria a Estação Espacial Internacional.",
+      "audio": null,
+      "imagens": [],
+      "video": {
+        "arquivo": "midia/videos/capsula-2-soyuz-apollo.mp4"
+      },
+      "tabela": null
+    },
+    {
+      "id": "1986_mir",
+      "ano": "1986",
+      "titulo": "Estação Mir",
+      "titulo_card": "Estação Mir",
+      "texto": "Em 19 de fevereiro de 1986, a União Soviética lança o primeiro módulo da estação espacial Mir, a primeira estação espacial modular e de longa duração. Ao longo de 15 anos, a Mir foi habitada continuamente por 3.644 dias, recebeu 104 cosmonautas de 12 países, e foi palco de mais de 20.000 experimentos científicos. A Mir foi desorbitada em 23 de março de 2001, caindo no Oceano Pacífico.",
+      "narracao": "A Mir foi a mãe de todas as estações espaciais. Ela nos ensinou a viver no espaço por anos. Sem ela, a ISS não existiria.",
+      "audio": null,
+      "imagens": [],
+      "video": {
+        "arquivo": "midia/videos/capsula-2-mir-estacao-espacial.mp4"
+      },
+      "tabela": null
+    }
+  ]
+}

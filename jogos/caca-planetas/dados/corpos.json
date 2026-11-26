@@ -1,0 +1,184 @@
+{
+  "corpos": [
+    {
+      "id": "sol",
+      "nome": "Sol",
+      "tipo": "Estrela",
+      "dados": [
+        { "rotulo": "Distância da Terra", "valor": "150 milhões km" },
+        { "rotulo": "Superfície", "valor": "5.500 °C" },
+        { "rotulo": "Massa do sistema", "valor": "99,8% da massa" }
+      ],
+      "curiosidades": [
+        "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
+        "Ele contém quase toda a massa do Sistema Solar.",
+        "Nunca olhe diretamente para o Sol."
+      ],
+      "mochila": null,
+      "salto": null,
+      "missoes": "Parker Solar Probe"
+    },
+    {
+      "id": "mercurio",
+      "nome": "Mercúrio",
+      "tipo": "Planeta rochoso",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "57,9 milhões km" },
+        { "rotulo": "Duração do ano", "valor": "88 dias" },
+        { "rotulo": "Temperatura média", "valor": "167 °C" }
+      ],
+      "curiosidades": [
+        "É o menor planeta do Sistema Solar.",
+        "Uma volta ao redor do Sol dura 88 dias terrestres.",
+        "Quase não tem atmosfera para segurar o calor."
+      ],
+      "mochila": "1,9 kg",
+      "salto": "2,6 vezes mais alto",
+      "missoes": "MESSENGER / BepiColombo"
+    },
+    {
+      "id": "venus",
+      "nome": "Vênus",
+      "tipo": "Planeta rochoso",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "108,2 milhões km" },
+        { "rotulo": "Duração do ano", "valor": "225 dias" },
+        { "rotulo": "Temperatura média", "valor": "464 °C" }
+      ],
+      "curiosidades": [
+        "É o planeta mais quente do Sistema Solar.",
+        "Sua atmosfera provoca um efeito estufa extremo.",
+        "Gira ao contrário da maioria dos planetas."
+      ],
+      "mochila": "4,5 kg",
+      "salto": "Quase igual ao da Terra",
+      "missoes": "Venera 7 / Magellan"
+    },
+    {
+      "id": "terra",
+      "nome": "Terra",
+      "tipo": "Planeta rochoso",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "149,6 milhões km" },
+        { "rotulo": "Duração do ano", "valor": "365 dias" },
+        { "rotulo": "Temperatura média", "valor": "15 °C" }
+      ],
+      "curiosidades": [
+        "É o único lugar onde a vida foi confirmada.",
+        "71% da superfície é coberta de água.",
+        "A Lua se afasta da Terra cerca de 3,8 cm por ano."
+      ],
+      "mochila": "5 kg",
+      "salto": "Salto de referência",
+      "missoes": "ISS / Amazonia-1"
+    },
+    {
+      "id": "marte",
+      "nome": "Marte",
+      "tipo": "Planeta rochoso",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "227,9 milhões km" },
+        { "rotulo": "Duração do ano", "valor": "687 dias" },
+        { "rotulo": "Temperatura média", "valor": "-65 °C" }
+      ],
+      "curiosidades": [
+        "Sua cor vem do óxido de ferro: a ferrugem.",
+        "Tem o maior vulcão do Sistema Solar, o Monte Olimpo.",
+        "No pôr do sol, o céu junto ao Sol fica azulado."
+      ],
+      "mochila": "1,9 kg",
+      "salto": "2,6 vezes mais alto",
+      "missoes": "Viking / Curiosity / Perseverance"
+    },
+    {
+      "id": "jupiter",
+      "nome": "Júpiter",
+      "tipo": "Gigante gasoso",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "778,5 milhões km" },
+        { "rotulo": "Duração do ano", "valor": "12 anos" },
+        { "rotulo": "Temperatura média", "valor": "-110 °C" }
+      ],
+      "curiosidades": [
+        "É o maior planeta do Sistema Solar.",
+        "A Grande Mancha Vermelha é uma tempestade gigante.",
+        "Ganimedes é maior que o planeta Mercúrio."
+      ],
+      "mochila": "12,6 kg",
+      "salto": "Menos da metade",
+      "missoes": "Galileo / Juno"
+    },
+    {
+      "id": "saturno",
+      "nome": "Saturno",
+      "tipo": "Gigante gasoso",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "1,4 bilhão km" },
+        { "rotulo": "Duração do ano", "valor": "29 anos" },
+        { "rotulo": "Temperatura média", "valor": "-140 °C" }
+      ],
+      "curiosidades": [
+        "Seus anéis são formados por gelo e rocha.",
+        "É o planeta com mais luas conhecidas.",
+        "Titã possui lagos de metano líquido."
+      ],
+      "mochila": "5,3 kg",
+      "salto": "Quase igual ao da Terra",
+      "missoes": "Cassini-Huygens"
+    },
+    {
+      "id": "urano",
+      "nome": "Urano",
+      "tipo": "Gigante de gelo",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "2,9 bilhões km" },
+        { "rotulo": "Duração do ano", "valor": "84 anos" },
+        { "rotulo": "Temperatura média", "valor": "-195 °C" }
+      ],
+      "curiosidades": [
+        "Gira quase deitado: inclinação de cerca de 98 graus.",
+        "Foi descoberto com telescópio em 1781.",
+        "A cor azul-esverdeada vem do metano."
+      ],
+      "mochila": "4,5 kg",
+      "salto": "Um pouco mais alto",
+      "missoes": "Voyager 2"
+    },
+    {
+      "id": "netuno",
+      "nome": "Netuno",
+      "tipo": "Gigante de gelo",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "4,5 bilhões km" },
+        { "rotulo": "Duração do ano", "valor": "165 anos" },
+        { "rotulo": "Temperatura média", "valor": "-200 °C" }
+      ],
+      "curiosidades": [
+        "Possui ventos que ultrapassam 2.000 km/h.",
+        "Foi previsto pela matemática antes de ser visto.",
+        "Sua maior lua, Tritão, gira em sentido contrário."
+      ],
+      "mochila": "5,7 kg",
+      "salto": "Um pouco mais baixo",
+      "missoes": "Voyager 2"
+    },
+    {
+      "id": "plutao",
+      "nome": "Plutão",
+      "tipo": "Planeta-anão",
+      "dados": [
+        { "rotulo": "Distância do Sol", "valor": "5,9 bilhões km" },
+        { "rotulo": "Duração do ano", "valor": "248 anos" },
+        { "rotulo": "Temperatura média", "valor": "-225 °C" }
+      ],
+      "curiosidades": [
+        "Foi classificado como planeta-anão em 2006.",
+        "É menor que a Lua.",
+        "Tem uma grande planície de gelo em forma de coração."
+      ],
+      "mochila": "0,3 kg",
+      "salto": "16 vezes mais alto",
+      "missoes": "New Horizons"
+    }
+  ]
+}

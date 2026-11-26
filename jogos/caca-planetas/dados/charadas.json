@@ -1,0 +1,49 @@
+{
+  "charadas_por_missao": 5,
+  "charadas": [
+    {
+      "resposta": "mercurio",
+      "texto": "Procure o menor planeta do Sistema Solar.",
+      "complemento": "Ele é só um pouco maior que a nossa Lua e fica mais perto do Sol.",
+      "pista": "Ele fica na órbita mais perto do Sol.",
+      "descoberta": null
+    },
+    {
+      "pendente": true,
+      "resposta": "marte",
+      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é Marte.",
+      "complemento": "",
+      "pista": "[CONTEÚDO PENDENTE]",
+      "descoberta": "A poeira fina deixa azul o pôr do sol no Planeta Vermelho."
+    },
+    {
+      "pendente": true,
+      "resposta": "jupiter",
+      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é Júpiter.",
+      "complemento": "",
+      "pista": "[CONTEÚDO PENDENTE]",
+      "descoberta": null
+    },
+    {
+      "pendente": true,
+      "resposta": "saturno",
+      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é Saturno.",
+      "complemento": "",
+      "pista": "[CONTEÚDO PENDENTE]",
+      "descoberta": null
+    },
+    {
+      "pendente": true,
+      "resposta": "terra",
+      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é a Terra.",
+      "complemento": "",
+      "pista": "[CONTEÚDO PENDENTE]",
+      "descoberta": null
+    }
+  ],
+  "classificacoes": [
+    { "estrelas_minimas": 15, "titulo": "Navegador(a) interplanetário(a)" },
+    { "estrelas_minimas": 0, "titulo": "[CONTEÚDO PENDENTE]" }
+  ],
+  "mensagem_final": "Agora que você conhece os nossos vizinhos, que tal visitar um deles? Marte espera por você."
+}

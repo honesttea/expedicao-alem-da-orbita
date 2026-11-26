@@ -1,0 +1,44 @@
+/* Valores de cor provisórios, amostrados da página 8 da proposta visual.
+   Substituir pelos valores exatos do .ai quando chegarem. */
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fontes/barlow/Barlow-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fontes/barlow/Barlow-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fontes/barlow/Barlow-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fontes/barlow/Barlow-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --cor-fundo: #000000;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: rgba(255, 255, 255, 0.64);
+
+  --nebulosa-violeta: #8a48e8;
+  --nebulosa-magenta: #c42ad8;
+  --nebulosa-azul: #3a3ee0;
+  --nebulosa-verde-agua: #2ee0b8;
+
+  --fonte-base: "Barlow", system-ui, sans-serif;
+  --espacamento-rotulo: 0.42em;
+}
