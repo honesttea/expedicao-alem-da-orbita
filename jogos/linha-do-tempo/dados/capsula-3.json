@@ -10,7 +10,9 @@
       "titulo_card": "Criação da NASA",
       "texto": "Em 29 de julho de 1958, o presidente Dwight D. Eisenhower assina a lei que cria a National Aeronautics and Space Administration (NASA), em resposta ao choque do Sputnik. A NASA absorveu o antigo NACA (Comitê Nacional de Aeronáutica) e começou a operar em 1º de outubro de 1958. O objetivo: recuperar a liderança tecnológica americana.",
       "narracao": "A NASA nasceu da necessidade. Os americanos precisavam de uma agência focada, com recursos e poder para competir com os soviéticos. E ela entregou.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1958_criacao_nasa.mp3"
+      },
       "imagens": [],
       "video": {
         "arquivo": "midia/videos/capsula-3-nasa-criacao.mp4"
@@ -24,7 +26,9 @@
       "titulo_card": "Programa Mercury",
       "texto": "O Projeto Mercury foi o primeiro programa de voo espacial tripulado dos EUA. Seu objetivo: colocar um astronauta em órbita e trazê-lo de volta em segurança. Foram 20 lançamentos não tripulados e 6 voos tripulados entre 1961 e 1963.",
       "narracao": "Mercury foi o teste. Era uma cápsula apertada, quase um caixão. Mas cada voo ensinou algo novo. E, mais importante, mostrou que os americanos também podiam chegar ao espaço.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1958_1963_mercury.mp3"
+      },
       "imagens": [],
       "video": {
         "arquivo": "midia/videos/capsula-3-john-glenn-friendship-7.mp4"
@@ -83,7 +87,9 @@
       "titulo_card": "Programa Gemini",
       "texto": "O Projeto Gemini foi o programa intermediário, com o objetivo de desenvolver técnicas essenciais para a missão lunar: encontro e acoplamento em órbita, caminhadas espaciais (EVA), manobras de rendezvous, e longa duração em voo. Foram 10 voos tripulados entre 1965 e 1966.",
       "narracao": "Gemini foi a escola de astronautas. Aprenderam a andar no espaço, a se encontrar, a acoplar. Sem Gemini, Apollo não teria chegado à Lua.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1965_1966_gemini.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": {
@@ -164,7 +170,9 @@
       "titulo_card": "Programa Apollo",
       "texto": "O Programa Apollo foi o projeto que levou o homem à Lua. Foram 17 missões (11 tripuladas), com a Apollo 11 realizando o primeiro pouso em 20 de julho de 1969. A Apollo 13, em 1970, foi um \"fracasso bem-sucedido\", uma explosão impediu o pouso, mas a tripulação retornou em segurança.",
       "narracao": "Apollo foi a maior aventura da humanidade. Em menos de 10 anos, saímos de um voo suborbital para pisar em outro mundo. A Apollo 11 é o marco que define nossa era.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1967_1972_apollo.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": {
@@ -255,9 +263,11 @@
       "ano": "1969",
       "titulo": "Apollo 11, caminhada lunar",
       "titulo_card": "Apollo 11 Caminhada lunar",
-      "texto": "Neil Armstrong e Buzz Aldrin descem ao solo lunar no módulo Eagle. Armstrong pisa na superfície e pronuncia a frase histórica: \"Um pequeno passo para um homem, um gigantesco salto para a humanidade.\" Eles passaram cerca de 2 horas e 15 minutos caminhando na Lua, coletando 21,5 kg de amostras de rocha, plantando a bandeira americana e deixando uma placa com a mensagem: \"Aqui, homens do planeta Terra pisaram na Lua pela primeira vez. Julho de 1969. Viemos em paz por toda a humanidade.\"",
+      "texto": "Neil Armstrong e Buzz Aldrin descem ao solo lunar no módulo Eagle. Armstrong pisa na superfície e pronuncia a frase histórica: \"Um pequeno passo para um homem, um gigantesco salto para a humanidade.\" Eles passaram cerca de 2 horas e 30 minutos caminhando na Lua, coletando 21,5 kg de amostras de rocha, plantando a bandeira americana e deixando uma placa com a mensagem: \"Aqui, homens do planeta Terra pisaram na Lua pela primeira vez. Julho de 1969. Viemos em paz por toda a humanidade.\"",
       "narracao": "Eu me lembro de onde estava quando ouvi: 'O Águia pousou.' O mundo parou. Por alguns minutos, não havia americanos ou soviéticos, havia apenas humanos, olhando para a Lua e vendo um de nós lá em cima.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1969_apollo_11.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -269,7 +279,9 @@
       "titulo_card": "Skylab",
       "texto": "A Skylab foi a primeira estação espacial dos EUA, lançada em 14 de maio de 1973. Foi danificada no lançamento, mas reparada pela primeira tripulação. Três missões (Skylab 2, 3 e 4) habitaram a estação por 171 dias no total. Foi desorbitada em 11 de julho de 1979.",
       "narracao": "A Skylab foi a resposta americana à Salyut soviética. Mostrou que também podíamos viver no espaço.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1973_1974_skylab.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -281,7 +293,9 @@
       "titulo_card": "Ônibus espacial",
       "texto": "O Ônibus Espacial foi o primeiro veículo espacial reutilizável. Lançado pela primeira vez em 12 de abril de 1981 (STS-1, Columbia), o programa realizou 135 missões até 2011. Os ônibus levaram satélites, construíram a ISS, lançaram o Hubble e realizaram reparos no telescópio. Trágicos acidentes ocorreram com o Challenger (1986) e o Columbia (2003).",
       "narracao": "Os ônibus espaciais eram gigantes de asas. Eles voaram por 30 anos, levaram centenas de astronautas e construíram a Estação Espacial. Mas também nos lembraram que o espaço é perigoso.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1981_2011_shuttle.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": {
@@ -338,7 +352,9 @@
       "titulo_card": "Telescópio Hubble",
       "texto": "O Telescópio Espacial Hubble foi lançado em 24 de abril de 1990, a bordo do Discovery (STS-31). Com um espelho de 2,4 metros, o Hubble revolucionou a astronomia, fornecendo imagens do universo profundo, confirmando a expansão acelerada do universo, e revelando detalhes de galáxias, nebulosas e exoplanetas. Foi reparado e atualizado em cinco missões de manutenção (1993-2009).",
       "narracao": "O Hubble nos mostrou o universo como nunca vimos. Ele capturou a luz de estrelas que estão há bilhões de anos-luz. Cada imagem é uma viagem no tempo.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c3-1990_hubble.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null

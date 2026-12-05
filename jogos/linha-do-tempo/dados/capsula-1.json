@@ -10,7 +10,9 @@
       "titulo_card": "Fim da Segunda Guerra Mundial",
       "texto": "Ao final da Segunda Guerra Mundial (1939-1945), os Estados Unidos emergem como a grande potência mundial, enquanto a União Soviética consolida seu papel como potência do bloco comunista. A aliança temporária contra a Alemanha nazista se desfaz, dando lugar a um mundo bipolar. As duas superpotências, cada uma com sua ideologia, capitalismo versus comunismo, passam a disputar a influência global.",
       "narracao": "A Guerra Fria não foi uma guerra com tanques e trincheiras. Foi uma guerra de ideias, de propaganda e, acima de tudo, de tecnologia. Cada foguete que subia ao céu carregava consigo o peso de uma nação inteira.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1945_fim_guerra.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -22,7 +24,9 @@
       "titulo_card": "Doutrina Truman",
       "texto": "Em 12 de março de 1947, o presidente americano Harry Truman anuncia a Doutrina Truman, que estabelece o compromisso dos EUA em conter a expansão do comunismo. Este é considerado o marco inicial da Guerra Fria, que se estenderia até 1991. A disputa se expressa em diversas frentes: diplomática, econômica, militar e tecnológica.",
       "narracao": "A Guerra Fria era uma disputa total. Não bastava vencer no campo de batalha, era preciso vencer na ciência, na economia, na cultura. E o espaço tornou-se o palco mais espetacular dessa competição.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1947_doutrina_truman.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -32,9 +36,11 @@
       "ano": "1957",
       "titulo": "Sputnik 1",
       "titulo_card": "Sputnik 1",
-      "texto": "Em 4 de outubro de 1957, a União Soviética lança o Sputnik 1, o primeiro satélite artificial da história. Com 83 kg e o tamanho aproximado de uma bola de basquete, o Sputnik surpreende o mundo ocidental. Não era um aparelho complexo: apenas uma esfera de metal com um transmissor de rádio. Mas seu significado era imenso. O choque causado nos Estados Unidos foi profundo. A opinião pública ocidental entrou em pânico. Os americanos corriam atrás. O presidente Dwight D. Eisenhower fundou a NASA em resposta ao desafio.",
+      "texto": "Em 4 de outubro de 1957, a União Soviética lança o Sputnik 1, o primeiro satélite artificial da história. Com 83,6 kg e o tamanho aproximado de uma bola de basquete, o Sputnik surpreende o mundo ocidental. Não era um aparelho complexo: apenas uma esfera de metal com um transmissor de rádio. Mas seu significado era imenso. O choque causado nos Estados Unidos foi profundo. A opinião pública ocidental entrou em pânico. Os americanos corriam atrás. O presidente Dwight D. Eisenhower fundou a NASA em resposta ao desafio.",
       "narracao": "Imagine o impacto: um país que havia perdido milhões na guerra, em ruínas, conseguia colocar um objeto no espaço antes da superpotência americana. O Sputnik não era apenas um satélite, era um grito de que o mundo havia mudado.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1957_sputnik_1.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -46,7 +52,9 @@
       "titulo_card": "Laika em órbita",
       "texto": "Apenas um mês após o Sputnik 1, em 3 de novembro de 1957, a União Soviética lança o Sputnik 2, levando a bordo a cadela Laika, o primeiro ser vivo a orbitar a Terra. Infelizmente, Laika morreu de estresse e superaquecimento poucas horas após o lançamento. Apesar da tragédia, a missão demonstrou que um organismo vivo poderia sobreviver ao lançamento e às condições do espaço.",
       "narracao": "Laika foi uma heroína silenciosa. Seu sacrifício abriu caminho para todos os humanos que viriam depois. Ela nos mostrou que era possível, e que o preço poderia ser alto.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1957_laika.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -58,7 +66,9 @@
       "titulo_card": "Explorer 1",
       "texto": "Em 31 de janeiro de 1958, os Estados Unidos lançam o Explorer 1, seu primeiro satélite artificial. Construído com tecnologia muito mais sofisticada que o Sputnik, o Explorer 1 fez uma descoberta fundamental: os cinturões de radiação de Van Allen, que protegem a Terra da radiação solar.",
       "narracao": "A resposta americana veio rápida. E trouxe uma lição importante: às vezes, a pressa soviética dava lugar à precisão americana. Cada lado tinha seus pontos fortes.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1958_explorer_1.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -68,9 +78,11 @@
       "ano": "1961",
       "titulo": "Yuri Gagarin",
       "titulo_card": "Yuri Gagarin",
-      "texto": "Em 12 de abril de 1961, o cosmonauta soviético Yuri Gagarin, a bordo da nave Vostok 1, torna-se o primeiro ser humano a viajar ao espaço. Com 27 anos, Gagarin passou 89 minutos em órbita, completando uma volta ao redor da Terra. O voo foi o primeiro grande marco da corrida espacial.",
+      "texto": "Em 12 de abril de 1961, o cosmonauta soviético Yuri Gagarin, a bordo da nave Vostok 1, torna-se o primeiro ser humano a viajar ao espaço. Com 27 anos, Gagarin completou uma volta ao redor da Terra num voo de 108 minutos. O voo foi o primeiro grande marco da corrida espacial.",
       "narracao": "Gagarin olhou para a Terra lá de cima e viu o que poucos viram: um planeta sem fronteiras. Sua missão não foi apenas tecnológica, foi um símbolo de que a humanidade podia ir além.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1961_yuri_gagarin.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -82,7 +94,9 @@
       "titulo_card": "Alan Shepard",
       "texto": "Menos de um mês após Gagarin, em 5 de maio de 1961, o astronauta Alan Shepard torna-se o primeiro americano no espaço, a bordo da Freedom 7. O voo, que durou apenas 15 minutos e 28 segundos, foi suborbital, não completou uma órbita ao redor da Terra.",
       "narracao": "Shepard foi ao espaço e voltou em menos de 16 minutos. Gagarin havia orbitado a Terra. A diferença era clara: os soviéticos estavam à frente. E Kennedy sabia disso.",
-      "audio": null,
+      "audio": {
+        "arquivo": "midia/audios/c1-1961_alan_shepard.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null
@@ -93,8 +107,10 @@
       "titulo": "Meta lunar de Kennedy",
       "titulo_card": "Meta lunar de Kennedy",
       "texto": "Diante da superioridade soviética, o presidente John F. Kennedy faz um anúncio histórico: os Estados Unidos enviariam um homem à Lua e o trariam de volta em segurança antes do final da década. O discurso, proferido no Congresso, estabeleceu a meta que guiaria o programa espacial americano pelos anos seguintes.",
-      "narracao": "Kennedy não disse que seria fácil. Ele disse que seria difícil, e que era exatamente por isso que deveríamos fazê-lo. Essa frase resume o espírito da corrida espacial.",
-      "audio": null,
+      "narracao": "Kennedy pediu ao Congresso um compromisso que ninguém sabia ainda como cumprir: levar um homem à Lua e trazê-lo de volta em segurança antes do fim da década. Essa ousadia resume o espírito da corrida espacial.",
+      "audio": {
+        "arquivo": "midia/audios/c1-1961_kennedy.mp3"
+      },
       "imagens": [],
       "video": {
         "arquivo": "midia/videos/capsula-1-kennedy.mp4",
@@ -108,8 +124,10 @@
       "titulo": "Apollo 11",
       "titulo_card": "Apollo 11",
       "texto": "Em 20 de julho de 1969, os astronautas Neil Armstrong e Buzz Aldrin, da missão Apollo 11, tornam-se os primeiros seres humanos a pisar na superfície lunar. Armstrong pronuncia a frase imortal: \"Um pequeno passo para um homem, um gigantesco salto para a humanidade.\" Foram necessários oito anos e três programas da NASA, Mercury, Gemini e Apollo, para que os Estados Unidos alcançassem a Lua. O feito representou o ápice da corrida espacial e, para muitos, a vitória americana na disputa tecnológica.",
-      "narracao": "Quando Armstrong pisou na Lua, a Guerra Fria ainda não havia terminado. Mas, naquele momento, a humanidade inteira, americanos, soviéticos, brasileiros ,olhou para o céu e viu o que é possível quando nos unimos em torno de um sonho.",
-      "audio": null,
+      "narracao": "Quando Armstrong pisou na Lua, a Guerra Fria ainda não havia terminado. Mas, naquele momento, a humanidade inteira, americanos, soviéticos, brasileiros, olhou para o céu e viu o que é possível quando nos unimos em torno de um sonho.",
+      "audio": {
+        "arquivo": "midia/audios/c1-1969_apollo_11.mp3"
+      },
       "imagens": [],
       "video": null,
       "tabela": null

@@ -1,0 +1,96 @@
+{
+  "unidades": {
+    "altura": "metros de jogo",
+    "velocidade": "metros de jogo por segundo (positivo = descendo)",
+    "combustivel": "segundos de motor ligado"
+  },
+  "regras": {
+    "consumo_combustivel_por_segundo": 1.0,
+    "faixa_verde_max": 3.5,
+    "faixa_amarela_max": 7.0,
+    "velocimetro_escala_max": 10.5,
+    "pluma_max": 2.0,
+    "tres_estrelas_combustivel_min": 0.3,
+    "estrelas": {
+      "1": "velocidade final <= faixa_verde_max",
+      "2": "velocidade final <= pluma_max (pouso de pluma)",
+      "3": "pouso de pluma e combustivel restante >= tres_estrelas_combustivel_min do combustivel inicial da fase"
+    },
+    "quiques": {
+      "amarela": 1,
+      "vermelha": 3
+    },
+    "alerta_combustivel_baixo": 0.2,
+    "tanque_reserva": {
+      "apos_falhas_seguidas_na_fase": 3,
+      "combustivel_extra_pct": 0.5,
+      "status": "PROPOSTA - confirmar com o cliente"
+    },
+    "teto": "altura nunca passa da altura inicial; ao bater no teto, velocidade = 0"
+  },
+  "tela": {
+    "resolucao_base": [
+      1200,
+      1920
+    ],
+    "nave_x": 450,
+    "y_contato_solo": 1440,
+    "y_pes_altura_inicial": 420,
+    "pixels_por_metro": 8.5,
+    "formula_y_pes": "y_pes = 1440 - altura * 8.5"
+  },
+  "fases": [
+    {
+      "id": "lua-treino",
+      "numero": 1,
+      "nome": "Treino na Lua",
+      "cenario": "lua",
+      "camadas": [
+        "cenarios/lua/ceu.svg",
+        "cenarios/lua/terra.svg",
+        "cenarios/lua/solo.svg"
+      ],
+      "cor_poeira": "fx/poeira-lua.svg",
+      "gravidade": 1.6,
+      "empuxo": 4.8,
+      "altura_inicial": 120,
+      "velocidade_inicial": 0,
+      "combustivel": 25
+    },
+    {
+      "id": "marte",
+      "numero": 2,
+      "nome": "Pouso em Marte",
+      "cenario": "marte",
+      "camadas": [
+        "cenarios/marte/ceu.svg",
+        "cenarios/marte/montanha.svg",
+        "cenarios/marte/solo.svg"
+      ],
+      "cor_poeira": "fx/poeira-marte.svg",
+      "gravidade": 3.7,
+      "empuxo": 7.0,
+      "altura_inicial": 120,
+      "velocidade_inicial": 0,
+      "combustivel": 27
+    },
+    {
+      "id": "armstrong",
+      "numero": 3,
+      "nome": "Desafio Armstrong",
+      "cenario": "armstrong",
+      "camadas": [
+        "cenarios/lua/ceu.svg",
+        "cenarios/lua/terra.svg",
+        "cenarios/lua/solo.svg",
+        "cenarios/armstrong/pedras-grandes.svg"
+      ],
+      "cor_poeira": "fx/poeira-lua.svg",
+      "gravidade": 1.6,
+      "empuxo": 4.8,
+      "altura_inicial": 120,
+      "velocidade_inicial": 4,
+      "combustivel": 13.5
+    }
+  ]
+}

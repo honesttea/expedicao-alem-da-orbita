@@ -1,4 +1,5 @@
 {
+  "_nota": "Charadas com \"proposta\": true, a frase de descoberta de Mercúrio e as classificações abaixo de 15 estrelas foram escritas pelo agente a partir das fichas (05/12/2026) e ainda precisam de validação do coordenador.",
   "charadas_por_missao": 5,
   "charadas": [
     {
@@ -6,44 +7,86 @@
       "texto": "Procure o menor planeta do Sistema Solar.",
       "complemento": "Ele é só um pouco maior que a nossa Lua e fica mais perto do Sol.",
       "pista": "Ele fica na órbita mais perto do Sol.",
-      "descoberta": null
+      "descoberta": "Mercúrio dá uma volta completa no Sol em só 88 dias terrestres."
     },
     {
-      "pendente": true,
+      "proposta": true,
+      "resposta": "sol",
+      "texto": "Procure o corpo celeste que guarda quase toda a massa do Sistema Solar.",
+      "complemento": "A luz dele leva cerca de 8 minutos para chegar até nós.",
+      "pista": "Ele fica no centro de todas as órbitas.",
+      "descoberta": "O Sol é uma estrela, e 99,8% de toda a massa do Sistema Solar está nele."
+    },
+    {
+      "proposta": true,
+      "resposta": "venus",
+      "texto": "Procure o planeta mais quente do Sistema Solar.",
+      "complemento": "Ele não é o mais perto do Sol, mas uma atmosfera grossa prende o calor, como uma estufa.",
+      "pista": "Ele é o segundo a partir do Sol, logo depois de Mercúrio.",
+      "descoberta": "Em Vênus, a temperatura média passa de 460 °C, o bastante para derreter chumbo."
+    },
+    {
+      "proposta": true,
+      "resposta": "terra",
+      "texto": "Procure o único lugar onde a vida já foi confirmada.",
+      "complemento": "Mais de dois terços da superfície dele são cobertos de água.",
+      "pista": "Ele é o terceiro a partir do Sol. Você está nele agora!",
+      "descoberta": "A Lua se afasta da Terra cerca de 3,8 cm por ano, mais ou menos o quanto a sua unha cresce no mesmo tempo."
+    },
+    {
+      "proposta": true,
       "resposta": "marte",
-      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é Marte.",
-      "complemento": "",
-      "pista": "[CONTEÚDO PENDENTE]",
+      "texto": "Procure o planeta que tem a cor da ferrugem.",
+      "complemento": "É o próximo destino desta expedição.",
+      "pista": "Ele é o quarto a partir do Sol, logo depois da Terra.",
       "descoberta": "A poeira fina deixa azul o pôr do sol no Planeta Vermelho."
     },
     {
-      "pendente": true,
+      "proposta": true,
       "resposta": "jupiter",
-      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é Júpiter.",
-      "complemento": "",
-      "pista": "[CONTEÚDO PENDENTE]",
-      "descoberta": null
+      "texto": "Procure o maior planeta do Sistema Solar.",
+      "complemento": "Ele tem uma tempestade gigante, a Grande Mancha Vermelha.",
+      "pista": "Ele é o quinto a partir do Sol, o primeiro depois de Marte.",
+      "descoberta": "Ganimedes, a maior lua de Júpiter, é maior que o planeta Mercúrio."
     },
     {
-      "pendente": true,
+      "proposta": true,
       "resposta": "saturno",
-      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é Saturno.",
-      "complemento": "",
-      "pista": "[CONTEÚDO PENDENTE]",
-      "descoberta": null
+      "texto": "Procure o planeta dos anéis mais famosos do Sistema Solar.",
+      "complemento": "Os anéis são feitos de pedaços de gelo e rocha.",
+      "pista": "Ele é o sexto a partir do Sol.",
+      "descoberta": "Titã, a maior lua de Saturno, tem lagos de metano líquido."
     },
     {
-      "pendente": true,
-      "resposta": "terra",
-      "texto": "[CONTEÚDO PENDENTE] Charada de teste: a resposta é a Terra.",
-      "complemento": "",
-      "pista": "[CONTEÚDO PENDENTE]",
-      "descoberta": null
+      "proposta": true,
+      "resposta": "urano",
+      "texto": "Procure o planeta que gira quase deitado.",
+      "complemento": "O eixo dele é inclinado cerca de 98 graus, como uma bola rolando pela órbita.",
+      "pista": "Ele é o sétimo a partir do Sol e tem cor azul-esverdeada.",
+      "descoberta": "Urano foi o primeiro planeta descoberto com telescópio, em 1781."
+    },
+    {
+      "proposta": true,
+      "resposta": "netuno",
+      "texto": "Procure o planeta que foi encontrado primeiro na matemática e só depois no céu.",
+      "complemento": "Os cálculos mostraram onde ele deveria estar, e os astrônomos apontaram o telescópio para lá.",
+      "pista": "Ele é o oitavo a partir do Sol, o último planeta.",
+      "descoberta": "Netuno tem ventos que passam de 2.000 km/h."
+    },
+    {
+      "proposta": true,
+      "resposta": "plutao",
+      "texto": "Procure o corpo celeste que deixou de ser chamado de planeta em 2006.",
+      "complemento": "Ele é menor que a nossa Lua e tem uma planície de gelo em forma de coração.",
+      "pista": "Ele fica na órbita mais distante, a tracejada.",
+      "descoberta": "Em Plutão, uma mochila de 5 kg pesaria só 0,3 kg, e o seu salto iria 16 vezes mais alto."
     }
   ],
   "classificacoes": [
     { "estrelas_minimas": 15, "titulo": "Navegador(a) interplanetário(a)" },
-    { "estrelas_minimas": 0, "titulo": "[CONTEÚDO PENDENTE]" }
+    { "estrelas_minimas": 12, "titulo": "Explorador(a) do Sistema Solar" },
+    { "estrelas_minimas": 8, "titulo": "Piloto de órbita" },
+    { "estrelas_minimas": 0, "titulo": "Tripulante em treinamento" }
   ],
   "mensagem_final": "Agora que você conhece os nossos vizinhos, que tal visitar um deles? Marte espera por você."
 }

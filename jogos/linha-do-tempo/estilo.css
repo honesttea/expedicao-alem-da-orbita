@@ -200,6 +200,15 @@ svg .preenchido { fill: currentColor; stroke: none; }
 
 .lettering { width: 48rem; max-width: 45vw; }
 
+/* Logos das instituições (as mesmas do rodapé da LP), na tela inicial de todos os jogos (João, 05/12/2026). */
+.logos-apoio {
+  width: 26rem;
+  max-width: 28vw;
+  height: auto;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.45));
+}
+
 .botao-explorar img {
   width: 42.5rem;
   max-width: 40vw;

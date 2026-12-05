@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0a0e1c">
+  <title>Missão Batata | Expedição Além da Órbita</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <img class="fundo-borrado" id="fundo-borrado" alt="" aria-hidden="true">
+
+  <div class="palco" id="palco">
+    <div class="cena" id="cena">
+      <div class="fundos" id="fundos">
+        <img class="fundo" id="fundo-base" alt="">
+        <div class="paineis" id="paineis"></div>
+        <div class="veu veu-noite" id="veu-noite"></div>
+        <div class="veu veu-tempestade" id="veu-tempestade"></div>
+      </div>
+
+      <canvas class="camada-poeira" id="camada-poeira" hidden></canvas>
+
+      <img class="canteiro-moldura" id="canteiro-moldura" alt="" hidden>
+
+      <canvas class="camada-solo" id="camada-molhada"></canvas>
+      <canvas class="camada-solo" id="camada-adubo"></canvas>
+      <div class="covas" id="covas"></div>
+      <div class="plantas" id="plantas"></div>
+
+      <div class="aquecedor" id="aquecedor" hidden>
+        <img class="aquecedor-imagem aquecedor-desligado" id="aquecedor-desligado" alt="">
+        <img class="aquecedor-imagem aquecedor-aceso" id="aquecedor-aceso" alt="">
+        <button class="aquecedor-botao" type="button" aria-label="Ligar o aquecedor"></button>
+        <img class="aquecedor-frio" id="aquecedor-frio" alt="" hidden>
+      </div>
+
+      <div class="ferramenta" id="regador-preparo" hidden></div>
+
+      <div class="ferramenta ferramenta-saco" id="saco" hidden></div>
+
+      <div class="ferramenta ferramenta-regador" id="regador" hidden>
+        <svg viewBox="0 0 260 200" aria-hidden="true">
+          <path class="regador-alca" d="M60 70C60 10 170 10 170 70"/>
+          <path class="regador-bico" d="M190 120L250 40"/>
+          <ellipse class="regador-chuveiro" cx="250" cy="40" rx="16" ry="10" transform="rotate(-35 250 40)"/>
+          <rect class="regador-corpo" x="40" y="70" width="160" height="120" rx="18"/>
+          <rect class="regador-faixa" x="40" y="110" width="160" height="16"/>
+        </svg>
+      </div>
+
+      <div class="sementes" id="sementes"></div>
+
+      <canvas class="camada-particulas" id="camada-particulas"></canvas>
+    </div>
+
+    <div class="interface" id="interface">
+      <button class="logo" type="button" id="logo" aria-label="Missão Batata: voltar ao início">
+        <img id="logo-imagem" alt="Missão Batata">
+      </button>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hud-cartao" id="hud-etapa" hidden>
+          <p class="hud-titulo">Etapa <strong id="hud-etapa-numero">1</strong> de 3</p>
+          <div class="hud-pontos" id="hud-pontos"><span></span><span></span><span></span></div>
+        </div>
+        <div class="hud-cartao" id="hud-sol" hidden>
+          <p class="hud-titulo">
+            <img class="hud-periodo" id="hud-periodo" alt="">
+            Sol <strong id="hud-sol-numero">1</strong> de 4
+          </p>
+          <div class="hud-relogio"><span id="hud-relogio"></span></div>
+        </div>
+        <div class="hud-cartao hud-bateria" id="hud-bateria" hidden>
+          <div class="bateria"><span class="bateria-carga" id="bateria-carga"></span></div>
+        </div>
+        <div class="hud-cartao" id="hud-colheita" hidden>
+          <p class="hud-titulo"><img class="hud-periodo" id="hud-batata" alt=""> <strong id="hud-batatas">0</strong> batatas</p>
+        </div>
+      </div>
+
+      <div class="cientista" id="cientista" hidden>
+        <div class="avatar">
+          <img id="avatar-imagem" alt="Cientista da base">
+          <div class="avatar-onda" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <p class="balao" id="balao" hidden></p>
+      </div>
+
+      <p class="faixa" id="faixa" hidden></p>
+
+      <div class="progresso" id="progresso" hidden>
+        <span id="progresso-barra"></span>
+      </div>
+
+      <img class="dica-mao" id="dica-mao" alt="" hidden>
+    </div>
+
+    <section class="tela tela-descanso" id="tela-descanso">
+      <img class="fundo" id="fundo-descanso" alt="">
+      <img class="descanso-logo" id="descanso-logo" alt="Missão Batata">
+      <p class="botao-neon botao-iniciar">Toque para <strong>iniciar</strong></p>
+      <img class="logos-apoio" src="../../identidade/apoio/instituicoes.png" width="928" height="213" alt="Instituto Integra, SECTI e Governo do Distrito Federal">
+    </section>
+
+    <section class="tela tela-briefing" id="tela-briefing" hidden>
+      <button class="botao-neon botao-comecar" type="button" data-acao="comecar">Toque para <strong>começar</strong></button>
+    </section>
+
+    <section class="tela tela-resultado" id="tela-resultado" hidden>
+      <img class="fundo" id="fundo-resultado" alt="">
+      <div class="resultado-painel">
+        <p class="resultado-titulo" id="resultado-titulo"></p>
+        <p class="resultado-mensagem" id="resultado-mensagem"></p>
+        <p class="resultado-contagem"><img id="resultado-batata" alt=""> <strong id="resultado-batatas">0</strong> batatas colhidas</p>
+        <p class="resultado-texto" id="resultado-curiosidade"></p>
+      </div>
+      <div class="resultado-acoes">
+        <button class="botao-pilula botao-verde" type="button" data-acao="plantar-de-novo">Plantar de novo</button>
+        <button class="botao-pilula botao-laranja" type="button" data-acao="encerrar">Encerrar</button>
+      </div>
+    </section>
+
+    <div class="sobreposicao" id="confirmar-reinicio" hidden>
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="reinicio-titulo">
+        <p class="dialogo-titulo" id="reinicio-titulo">Recomeçar do início?</p>
+        <div class="resultado-acoes">
+          <button class="botao-pilula botao-escuro" type="button" data-acao="cancelar-reinicio">Continuar</button>
+          <button class="botao-pilula botao-laranja" type="button" data-acao="encerrar">Recomeçar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="configuracao.js"></script>
+  <script src="pintura.js"></script>
+  <script src="particulas.js"></script>
+  <script src="jogo.js"></script>
+</body>
+</html>

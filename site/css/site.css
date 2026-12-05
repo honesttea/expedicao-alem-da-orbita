@@ -430,9 +430,12 @@ main {
   place-items: center;
   padding: 18vh 24px 10vh;
   text-align: center;
+  /* O topo vazio cobre o fim da trajetória: o toque passa para os pontos que caem ali. */
+  pointer-events: none;
 }
 
 .encerramento__conteudo {
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -506,6 +509,33 @@ main {
     padding: 14px 26px;
     letter-spacing: 0.12em;
     white-space: nowrap;
+  }
+}
+
+/* Rodapé: logos das instituições sobre a própria nebulosa do encerramento,
+   sem fundo nem divisória. A imagem já vem branca com fundo transparente;
+   a sombra escura segura a leitura onde a névoa fica mais clara. */
+
+.rodape {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: -6vh;
+  padding: 0 24px 48px;
+}
+
+.rodape__instituicoes {
+  display: block;
+  width: min(480px, 100%);
+  height: auto;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 760px) {
+  .rodape {
+    padding: 0 20px 36px;
   }
 }
 

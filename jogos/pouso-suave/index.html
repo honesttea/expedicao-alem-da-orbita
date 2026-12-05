@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#070b22">
+  <title>Pouso Suave | Expedição Além da Órbita</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Logo e botão MOTOR ficam no HTML (e não em <img>) para o texto usar a Barlow. -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 920 360">
+      <path d="M30 330 Q150 296 270 330" stroke="#C3C6D3" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <circle cx="150" cy="30" r="4.0" fill="#5BC4F2" opacity="0.3"/>
+      <circle cx="146" cy="56" r="4.6" fill="#5BC4F2" opacity="0.4"/>
+      <circle cx="142" cy="82" r="5.2" fill="#5BC4F2" opacity="0.5"/>
+      <circle cx="138" cy="108" r="5.8" fill="#5BC4F2" opacity="0.6"/>
+      <circle cx="134" cy="134" r="6.4" fill="#5BC4F2" opacity="0.7"/>
+      <image href="assets/nave/nave-pernas.svg" x="70" y="150" width="160" height="173"/>
+      <image href="assets/nave/nave-corpo.svg" x="70" y="150" width="160" height="173"/>
+      <text x="300" y="186" font-family="Barlow, sans-serif" font-weight="800" font-size="168" fill="#fff">Pouso</text>
+      <text x="300" y="318" font-family="Barlow, sans-serif" font-weight="800" font-size="168" fill="#FF6A2B">Suave</text>
+    </symbol>
+
+    <symbol id="motor-normal" viewBox="0 0 1120 260">
+      <rect x="8" y="26" width="1104" height="226" rx="66" fill="#B23D0E"/>
+      <rect x="8" y="8" width="1104" height="226" rx="66" fill="#FF6A2B"/>
+      <rect x="40" y="24" width="1040" height="40" rx="20" fill="#fff" opacity=".14"/>
+      <g transform="translate(318 136)">
+        <path d="M0 -40 Q26 -8 22 14 A22 22 0 0 1 -22 14 Q-26 -8 0 -40 Z" fill="#FFC23D"/>
+        <path d="M0 -10 Q12 4 10 14 A10 10 0 0 1 -10 14 Q-12 4 0 -10 Z" fill="#FFF3CF"/>
+      </g>
+      <text x="628" y="172" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="128" letter-spacing="12" fill="#fff">MOTOR</text>
+    </symbol>
+
+    <symbol id="motor-pressionado" viewBox="0 0 1120 260">
+      <rect x="8" y="26" width="1104" height="226" rx="66" fill="#B23D0E"/>
+      <rect x="4" y="14" width="1112" height="236" rx="70" fill="none" stroke="#FFC23D" stroke-width="8" opacity=".8"/>
+      <rect x="8" y="26" width="1104" height="208" rx="66" fill="#FF8D55"/>
+      <rect x="40" y="42" width="1040" height="40" rx="20" fill="#fff" opacity=".14"/>
+      <g transform="translate(318 154)">
+        <path d="M0 -40 Q26 -8 22 14 A22 22 0 0 1 -22 14 Q-26 -8 0 -40 Z" fill="#FFC23D"/>
+        <path d="M0 -10 Q12 4 10 14 A10 10 0 0 1 -10 14 Q-12 4 0 -10 Z" fill="#FFF3CF"/>
+      </g>
+      <text x="628" y="190" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="128" letter-spacing="12" fill="#fff">MOTOR</text>
+    </symbol>
+
+    <symbol id="motor-sem-combustivel" viewBox="0 0 1120 260">
+      <rect x="8" y="26" width="1104" height="226" rx="66" fill="#3A3F55"/>
+      <rect x="8" y="8" width="1104" height="226" rx="66" fill="#5C6178"/>
+      <rect x="40" y="24" width="1040" height="40" rx="20" fill="#fff" opacity=".14"/>
+      <g transform="translate(318 136)">
+        <path d="M0 -40 Q26 -8 22 14 A22 22 0 0 1 -22 14 Q-26 -8 0 -40 Z" fill="#A6AABC"/>
+        <path d="M0 -10 Q12 4 10 14 A10 10 0 0 1 -10 14 Q-12 4 0 -10 Z" fill="#868BA1"/>
+      </g>
+      <text x="628" y="172" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="800" font-size="128" letter-spacing="12" fill="#A6AABC" opacity=".9">MOTOR</text>
+      <path d="M196 120 L231 155 M231 120 L196 155" stroke="#A6AABC" stroke-width="8" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="palco" id="palco" data-tela="carregando" data-cenario="lua">
+    <!-- Cenário, de trás para frente -->
+    <img class="camada camada-ceu" id="ceu" alt="" src="assets/cenarios/lua/ceu.svg">
+    <img class="camada-terra" id="terra" alt="" src="assets/cenarios/lua/terra.svg">
+    <img class="camada camada-montanha" id="montanha" alt="" src="assets/cenarios/marte/montanha.svg">
+    <img class="camada camada-solo" id="solo" alt="" src="assets/cenarios/lua/solo.svg">
+    <img class="camada camada-pedras" id="pedras" alt="" src="assets/cenarios/armstrong/pedras-grandes.svg">
+
+    <!-- Nave: caixa de 240x260, âncora nos pés (120, 250). -->
+    <div class="astronauta" id="astronauta">
+      <img class="astronauta__figura" id="astronauta-figura" alt="" src="assets/astronauta/astronauta-normal.svg">
+      <img class="astronauta__estrelinhas" alt="" src="assets/fx/estrelinhas.svg">
+    </div>
+    <div class="nave" id="nave">
+      <div class="nave__movel" id="nave-movel">
+        <img class="nave__camada nave__pernas" id="nave-pernas" alt="" src="assets/nave/nave-pernas.svg">
+        <img class="nave__camada nave__escada" id="nave-escada" alt="" src="assets/nave/nave-escada.svg">
+        <div class="nave__chama" id="chama">
+          <img alt="" src="assets/nave/chama-1.svg">
+          <img alt="" src="assets/nave/chama-2.svg">
+          <img alt="" src="assets/nave/chama-3.svg">
+        </div>
+        <img class="nave__camada" alt="" src="assets/nave/nave-corpo.svg">
+      </div>
+    </div>
+    <div class="pegadas" id="pegadas"></div>
+    <div class="monte" id="monte"></div>
+    <img class="poeira" id="poeira" alt="" src="assets/fx/poeira-lua.svg">
+    <div class="fumaca" id="fumaca">
+      <img alt="" src="assets/fx/fumaca-tosse.svg">
+      <img alt="" src="assets/fx/fumaca-tosse.svg">
+      <img alt="" src="assets/fx/fumaca-tosse.svg">
+    </div>
+
+    <div class="veu"></div>
+
+    <!-- HUD do jogo -->
+    <p class="pilula" id="pilula"></p>
+    <div class="balao balao-alerta" id="balao-alerta">
+      <img class="avatar" alt="" src="assets/personagens/controle-missao.svg">
+      <p id="balao-alerta-texto"></p>
+    </div>
+
+    <div class="indicador indicador-altura" aria-hidden="true">
+      <img alt="" src="assets/ui/indicador-altura.svg">
+      <div class="indicador__altura" id="medidor-altura"></div>
+    </div>
+    <div class="indicador indicador-velocidade" aria-hidden="true">
+      <img alt="" src="assets/ui/indicador-velocidade.svg">
+      <img class="indicador__ponteiro" id="ponteiro" alt="" src="assets/ui/ponteiro-velocidade.svg">
+    </div>
+    <div class="indicador indicador-combustivel" id="indicador-combustivel" aria-hidden="true">
+      <img alt="" src="assets/ui/indicador-combustivel.svg">
+      <div class="indicador__combustivel" id="medidor-combustivel"></div>
+    </div>
+
+    <div class="console"></div>
+    <button class="botao-motor" id="botao-motor" type="button" aria-label="Motor: segure para frear">
+      <svg class="botao-motor__estado estado-normal" viewBox="0 0 1120 260" aria-hidden="true"><use href="#motor-normal"/></svg>
+      <svg class="botao-motor__estado estado-pressionado" viewBox="0 0 1120 260" aria-hidden="true"><use href="#motor-pressionado"/></svg>
+      <svg class="botao-motor__estado estado-sem-combustivel" viewBox="0 0 1120 260" aria-hidden="true"><use href="#motor-sem-combustivel"/></svg>
+    </button>
+
+    <!-- T0: descanso -->
+    <section class="tela tela-descanso">
+      <img class="logos-apoio" src="../../identidade/apoio/instituicoes.png" width="928" height="213" alt="Instituto Integra, SECTI e Governo do Distrito Federal">
+      <svg class="logo logo-descanso" viewBox="0 0 920 360" role="img" aria-label="Pouso Suave"><use href="#logo"/></svg>
+      <button class="toque-total" type="button" data-acao="como-jogar">
+        <span class="cartao cartao-descanso">
+          <span class="cartao-descanso__titulo" data-texto="T0.titulo"></span>
+          <span class="cartao-descanso__subtitulo" data-texto="T0.subtitulo"></span>
+        </span>
+      </button>
+    </section>
+
+    <!-- T1: como jogar -->
+    <section class="tela tela-como-jogar">
+      <h1 class="titulo-tela" data-texto="T1.titulo"></h1>
+      <div class="demo-motor" id="demo-motor" aria-hidden="true">
+        <svg class="demo-motor__estado estado-normal" viewBox="0 0 1120 260"><use href="#motor-normal"/></svg>
+        <svg class="demo-motor__estado estado-pressionado" viewBox="0 0 1120 260"><use href="#motor-pressionado"/></svg>
+        <img class="mao mao-solta" alt="" src="assets/ui/mao-solta.svg">
+        <img class="mao mao-pressionando" alt="" src="assets/ui/mao-pressionando.svg">
+      </div>
+      <p class="instrucoes" id="instrucoes"></p>
+      <button class="cta cta-principal cta-comecar" type="button" data-acao="comecar" data-texto="T1.cta"></button>
+      <p class="credito">Mão do tutorial baseada no Twemoji (CC BY 4.0)</p>
+    </section>
+
+    <!-- T2: abertura da fase -->
+    <section class="tela tela-abertura" data-acao="iniciar-voo">
+      <div class="cartao cartao-abertura">
+        <p class="rotulo" id="abertura-rotulo"></p>
+        <h1 class="titulo" id="abertura-nome"></h1>
+        <div class="balao balao-fala">
+          <img class="avatar" alt="" src="assets/personagens/controle-missao.svg">
+          <p id="abertura-fala"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- T5: falha -->
+    <section class="tela tela-falha">
+      <div class="cartao cartao-resultado">
+        <img class="avatar avatar-grande" alt="" src="assets/personagens/controle-missao.svg">
+        <h1 class="titulo titulo-destaque" id="falha-titulo"></h1>
+        <p class="texto" id="falha-texto"></p>
+        <p class="texto texto-reserva" id="falha-reserva"></p>
+        <button class="cta cta-principal" type="button" data-acao="tentar-de-novo" data-texto="T5.cta"></button>
+      </div>
+    </section>
+
+    <!-- T6: sucesso -->
+    <section class="tela tela-sucesso">
+      <div class="cartao cartao-resultado">
+        <div class="estrelas" id="sucesso-estrelas"></div>
+        <h1 class="titulo titulo-destaque" id="sucesso-titulo"></h1>
+        <p class="texto texto-historia" id="sucesso-historia"></p>
+        <button class="cta cta-principal" type="button" data-acao="proxima" id="botao-proxima"></button>
+        <button class="cta cta-secundario" type="button" data-acao="tentar-3-estrelas" id="botao-3-estrelas" data-texto="T6.cta_estrelas"></button>
+      </div>
+    </section>
+
+    <!-- T7: encerramento -->
+    <section class="tela tela-encerramento">
+      <svg class="logo logo-encerramento" viewBox="0 0 920 360" role="img" aria-label="Pouso Suave"><use href="#logo"/></svg>
+      <ul class="placar" id="placar"></ul>
+      <p class="texto texto-final" data-texto="T7.texto"></p>
+      <div class="acoes-finais">
+        <button class="cta cta-secundario" type="button" data-acao="jogar-de-novo" data-texto="T7.cta_jogar"></button>
+        <button class="cta cta-principal" type="button" data-acao="encerrar" data-texto="T7.cta_encerrar"></button>
+      </div>
+    </section>
+  </div>
+
+  <script src="jogo.js"></script>
+</body>
+</html>

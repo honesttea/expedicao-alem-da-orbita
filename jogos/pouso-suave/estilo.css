@@ -1,0 +1,901 @@
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: block; src: url("../../identidade/fontes/barlow/Barlow-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: block; src: url("../../identidade/fontes/barlow/Barlow-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 800; font-display: block; src: url("../../identidade/fontes/barlow/Barlow-ExtraBold.ttf") format("truetype"); }
+
+/* Cores do kit da produtora (dados/tokens.css do material bruto). */
+:root {
+  --espaco-900: #070b22;
+  --espaco-800: #0e1433;
+  --espaco-700: #1a2150;
+  --linha: #3a4488;
+  --texto: #ffffff;
+  --texto-suave: #b9c0e6;
+  --motor: #ff6a2b;
+  --motor-escuro: #b23d0e;
+  --vidro: #5bc4f2;
+  --faixa-amarela: #ffc83d;
+  --faixa-vermelha: #ff5a5f;
+  --lua-claro: #c3c6d3;
+  --marte-solo: #c4562f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--espaco-900);
+  color: var(--texto);
+  font-family: "Barlow", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+/* Palco: a arte é 1200x1920 (retrato) e é escalada inteira pelo menor lado.
+   A sobra fica na cor do espaço. --escala vem do jogo.js. */
+
+.palco {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1200px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--espaco-900);
+  transform: translate(-50%, -50%) scale(var(--escala, 0.4));
+}
+
+.palco > * {
+  position: absolute;
+}
+
+/* Cenário */
+
+.camada {
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 1920px;
+}
+
+.camada-terra {
+  left: 90px;
+  top: 1150px;
+  width: 120px;
+  height: 120px;
+}
+
+.camada-solo,
+.camada-terra,
+.camada-montanha,
+.camada-pedras {
+  display: none;
+}
+
+[data-chao="sim"] .camada-solo,
+[data-chao="sim"][data-cenario="lua"] .camada-terra,
+[data-chao="sim"][data-cenario="armstrong"] .camada-terra,
+[data-chao="sim"][data-cenario="marte"] .camada-montanha,
+[data-chao="sim"][data-cenario="armstrong"] .camada-pedras {
+  display: block;
+}
+
+/* Nave */
+
+.nave {
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 260px;
+  z-index: 5;
+  transform-origin: 120px 250px;
+  /*
+    Camada própria na GPU: a nave é pintada uma vez e só deslocada a cada quadro. Sem isto, no
+    tablet (Lenovo TB311FU) ela era repintada a cada quadro e blocos pretos piscavam sobre ela.
+  */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+[data-tela="carregando"] .nave,
+[data-tela="encerramento"] .nave {
+  display: none;
+}
+
+/* No pouso sem combustível a nave afunda: o que passa dos pés some no chão. */
+.nave.afundando {
+  clip-path: inset(-600px -200px 0 -200px);
+}
+
+.nave__movel {
+  position: absolute;
+  inset: 0;
+  transform-origin: 120px 250px;
+}
+
+[data-tela="descanso"] .nave__movel {
+  animation: flutuar 3.2s ease-in-out infinite;
+}
+
+.nave__camada {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 260px;
+}
+
+.nave__pernas {
+  transform-origin: 120px 200px;
+}
+
+.nave__escada {
+  opacity: 0;
+}
+
+/* Chama: caixa 80x150, topo-centro no bocal da nave (120, 226). */
+.nave__chama {
+  position: absolute;
+  left: 80px;
+  top: 226px;
+  width: 80px;
+  height: 150px;
+}
+
+.nave__chama img {
+  position: absolute;
+  inset: 0;
+  width: 80px;
+  height: 150px;
+  visibility: hidden;
+}
+
+.nave__chama[data-quadro="1"] img:nth-child(1),
+.nave__chama[data-quadro="2"] img:nth-child(2),
+.nave__chama[data-quadro="3"] img:nth-child(3) {
+  visibility: visible;
+}
+
+/* Astronauta, pegadas e efeitos do pouso */
+
+.astronauta {
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 170px;
+  z-index: 6;
+  display: none;
+}
+
+.astronauta.visivel {
+  display: block;
+}
+
+.astronauta.atras {
+  z-index: 4;
+}
+
+.astronauta__figura {
+  width: 120px;
+  height: 170px;
+}
+
+.astronauta__estrelinhas {
+  position: absolute;
+  left: 0;
+  top: -34px;
+  width: 120px;
+  height: 50px;
+  display: none;
+}
+
+.astronauta.tonto .astronauta__estrelinhas {
+  display: block;
+  animation: estrelinhas 0.9s linear infinite;
+}
+
+.pegadas {
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pegadas img {
+  position: absolute;
+  width: 60px;
+  height: 40px;
+}
+
+.poeira {
+  left: 250px;
+  top: 1280px;
+  width: 400px;
+  height: 170px;
+  z-index: 7;
+  opacity: 0;
+  transform-origin: 200px 160px;
+}
+
+/* Monte de poeira sobre a nave afundada. */
+.monte {
+  left: 200px;
+  top: 1396px;
+  width: 500px;
+  height: 100px;
+  z-index: 7;
+  display: none;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--lua-claro);
+  box-shadow: inset 0 8px 0 rgba(255, 255, 255, 0.45);
+}
+
+[data-cenario="marte"] .monte {
+  background: var(--marte-solo);
+  box-shadow: inset 0 8px 0 rgba(228, 154, 92, 0.8);
+}
+
+.monte.visivel {
+  display: block;
+}
+
+.fumaca {
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.fumaca img {
+  position: absolute;
+  width: 80px;
+  height: 60px;
+  opacity: 0;
+}
+
+/* Véu escuro atrás dos cartões */
+
+.veu {
+  inset: 0;
+  z-index: 20;
+  display: none;
+  background: rgba(7, 11, 34, 0.62);
+}
+
+[data-tela="abertura"] .veu,
+[data-tela="falha"] .veu,
+[data-tela="sucesso"] .veu {
+  display: block;
+}
+
+/* HUD */
+
+.pilula,
+.balao-alerta,
+.indicador,
+.console,
+.botao-motor {
+  display: none;
+}
+
+[data-tela="jogo"] .pilula,
+[data-tela="pouso"] .pilula {
+  display: flex;
+}
+
+[data-tela="jogo"] .indicador,
+[data-tela="jogo"] .console,
+[data-tela="pouso"] .console,
+[data-tela="jogo"] .botao-motor,
+[data-tela="pouso"] .botao-motor {
+  display: block;
+}
+
+[data-tela="jogo"] .balao-alerta.ativo {
+  display: flex;
+}
+
+.pilula {
+  left: 40px;
+  top: 44px;
+  z-index: 30;
+  align-items: center;
+  height: 88px;
+  margin: 0;
+  padding: 0 40px;
+  border: 4px solid var(--linha);
+  border-radius: 44px;
+  background: rgba(14, 20, 51, 0.92);
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.balao {
+  align-items: center;
+  gap: 26px;
+  background: #fff;
+  color: var(--espaco-700);
+  font-weight: 800;
+}
+
+.balao p {
+  margin: 0;
+}
+
+.balao::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  bottom: -30px;
+  border-left: 18px solid transparent;
+  border-right: 30px solid transparent;
+  border-top: 34px solid #fff;
+}
+
+.balao-alerta {
+  left: 40px;
+  top: 172px;
+  z-index: 30;
+  padding: 14px 48px 14px 14px;
+  border-radius: 56px;
+  font-size: 46px;
+}
+
+.avatar {
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+
+.indicador {
+  left: 990px;
+  width: 200px;
+  height: 460px;
+  z-index: 30;
+  transform: scale(0.95);
+  transform-origin: 0 0;
+}
+
+.indicador > img:first-child {
+  width: 200px;
+  height: 460px;
+}
+
+.indicador-altura { top: 160px; }
+.indicador-velocidade { top: 610px; }
+.indicador-combustivel { top: 1060px; }
+
+/* Preenchimentos desenhados pelo código, dentro dos trilhos das molduras. */
+.indicador__altura,
+.indicador__combustivel {
+  position: absolute;
+  left: 72px;
+  width: 56px;
+  height: 0;
+}
+
+.indicador__altura {
+  bottom: 26px;
+  border-radius: 28px;
+  background: var(--vidro);
+}
+
+.indicador__combustivel {
+  bottom: 32px;
+  border-radius: 14px;
+  background: var(--motor);
+}
+
+.indicador-combustivel.alerta .indicador__combustivel {
+  background: var(--faixa-vermelha);
+}
+
+.indicador-combustivel.alerta::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 8px solid var(--faixa-vermelha);
+  border-radius: 44px;
+  animation: piscar 1s steps(1, end) infinite;
+}
+
+.indicador__ponteiro {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  width: 60px;
+  height: 44px;
+}
+
+.console {
+  left: 0;
+  top: 1560px;
+  width: 1200px;
+  height: 360px;
+  z-index: 25;
+  background: var(--espaco-900);
+  border-top: 4px solid var(--linha);
+}
+
+/* Botão MOTOR: arte em x 40, y 1620; a área de toque vai até a borda de baixo. */
+.botao-motor {
+  left: 0;
+  top: 1564px;
+  width: 1200px;
+  height: 356px;
+  z-index: 30;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+  outline: none;
+}
+
+.botao-motor__estado,
+.demo-motor__estado {
+  position: absolute;
+  display: none;
+}
+
+.botao-motor__estado {
+  left: 40px;
+  top: 56px;
+  width: 1120px;
+  height: 260px;
+}
+
+.botao-motor .estado-normal,
+.botao-motor.pressionado .estado-pressionado,
+.botao-motor.sem-combustivel .estado-sem-combustivel {
+  display: block;
+}
+
+.botao-motor.pressionado .estado-normal,
+.botao-motor.sem-combustivel .estado-normal {
+  display: none;
+}
+
+/* Telas */
+
+.tela {
+  inset: 0;
+  z-index: 40;
+  display: none;
+}
+
+[data-tela="descanso"] .tela-descanso,
+[data-tela="como-jogar"] .tela-como-jogar,
+[data-tela="abertura"] .tela-abertura,
+[data-tela="falha"] .tela-falha,
+[data-tela="sucesso"] .tela-sucesso,
+[data-tela="encerramento"] .tela-encerramento {
+  display: block;
+}
+
+.tela > * {
+  position: absolute;
+}
+
+.titulo,
+.titulo-tela,
+.texto,
+.rotulo {
+  margin: 0;
+}
+
+.logo {
+  overflow: visible;
+}
+
+/* T0: descanso */
+
+/* Logos das instituições (as mesmas do rodapé da LP), na tela inicial de todos os jogos (João, 05/12/2026). */
+.logos-apoio {
+  left: 360px;
+  top: 34px;
+  width: 480px;
+  height: auto;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.45));
+}
+
+.logo-descanso {
+  left: 170px;
+  top: 150px;
+  width: 860px;
+  height: 336px;
+}
+
+.toque-total {
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+}
+
+.cartao-descanso {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 70px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 56px;
+  background: rgba(26, 33, 80, 0.94);
+  font-weight: 800;
+}
+
+.cartao-descanso__titulo {
+  font-size: 64px;
+}
+
+.cartao-descanso__subtitulo {
+  font-size: 58px;
+  color: var(--faixa-amarela);
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+
+/* T1: como jogar */
+
+.titulo-tela {
+  left: 0;
+  right: 0;
+  top: 160px;
+  text-align: center;
+  font-size: 84px;
+  font-weight: 800;
+  color: var(--texto-suave);
+}
+
+.demo-motor {
+  left: 200px;
+  top: 1040px;
+  width: 800px;
+  height: 186px;
+}
+
+.demo-motor__estado {
+  inset: 0;
+  width: 800px;
+  height: 186px;
+}
+
+.demo-motor .estado-normal,
+.demo-motor.pressionado .estado-pressionado {
+  display: block;
+}
+
+.demo-motor.pressionado .estado-normal {
+  display: none;
+}
+
+.mao {
+  position: absolute;
+  left: 546px;
+  top: 80px;
+  width: 180px;
+  height: 260px;
+}
+
+.mao-pressionando,
+.demo-motor.pressionado .mao-solta {
+  display: none;
+}
+
+.demo-motor.pressionado .mao-pressionando {
+  display: block;
+}
+
+.instrucoes {
+  left: 0;
+  right: 0;
+  top: 1380px;
+  margin: 0;
+  text-align: center;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.credito {
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  opacity: 0.6;
+}
+
+/* Botões de ação */
+
+.cta {
+  height: 150px;
+  padding: 0 60px;
+  border-radius: 75px;
+  font-size: 62px;
+  font-weight: 800;
+  outline: none;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.cta-principal {
+  border: 0;
+  background: var(--motor);
+  color: #fff;
+  box-shadow: 0 12px 0 var(--motor-escuro);
+}
+
+.cta-principal:active {
+  transform: translateY(8px);
+  box-shadow: 0 4px 0 var(--motor-escuro);
+}
+
+.cta-secundario {
+  border: 5px solid var(--texto-suave);
+  background: var(--espaco-700);
+  color: var(--texto-suave);
+}
+
+.cta-secundario:active {
+  transform: translateY(4px);
+}
+
+.cta-comecar {
+  left: 300px;
+  top: 1700px;
+  width: 600px;
+}
+
+/* Cartões (T2, T5, T6) */
+
+.cartao {
+  border: 4px solid var(--linha);
+  border-radius: 56px;
+  background: rgba(14, 20, 51, 0.97);
+}
+
+.cartao-abertura {
+  left: 80px;
+  right: 80px;
+  top: 560px;
+  padding: 70px 52px 76px;
+  text-align: center;
+}
+
+.rotulo {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.titulo {
+  font-size: 104px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.cartao-abertura .titulo {
+  margin: 12px 0 56px;
+}
+
+.balao-fala {
+  position: relative;
+  display: flex;
+  padding: 30px 40px 30px 30px;
+  border-radius: 48px;
+  text-align: left;
+  font-size: 48px;
+  line-height: 1.25;
+}
+
+.balao-fala .avatar {
+  align-self: flex-start;
+  width: 120px;
+  height: 120px;
+}
+
+.cartao-resultado {
+  left: 80px;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 60px 84px;
+  text-align: center;
+}
+
+.avatar-grande {
+  width: 200px;
+  height: 200px;
+}
+
+.titulo-destaque {
+  font-size: 92px;
+  color: var(--faixa-amarela);
+}
+
+.texto {
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.texto-historia {
+  font-size: 50px;
+}
+
+.texto-reserva {
+  color: var(--vidro);
+  font-size: 52px;
+}
+
+.texto-reserva:empty {
+  display: none;
+}
+
+.cartao-resultado .cta {
+  width: 800px;
+}
+
+.tela-sucesso .cta-principal {
+  margin-top: 20px;
+}
+
+.tela-sucesso .cta-secundario {
+  margin-top: -6px;
+}
+
+.cta[hidden] {
+  display: none;
+}
+
+.estrelas {
+  display: flex;
+  gap: 30px;
+}
+
+.estrelas img {
+  width: 170px;
+  height: 170px;
+}
+
+.estrela-nova {
+  animation: estrela 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* T7: encerramento */
+
+.logo-encerramento {
+  left: 230px;
+  top: 110px;
+  width: 740px;
+  height: 290px;
+}
+
+.placar {
+  left: 80px;
+  right: 80px;
+  top: 470px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placar li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 164px;
+  margin-bottom: 26px;
+  padding: 0 44px 0 56px;
+  border: 4px solid var(--linha);
+  border-radius: 44px;
+  background: rgba(14, 20, 51, 0.85);
+  font-size: 58px;
+  font-weight: 800;
+}
+
+.placar__estrelas {
+  display: flex;
+  gap: 14px;
+}
+
+.placar__estrelas img {
+  width: 96px;
+  height: 96px;
+}
+
+.texto-final {
+  left: 60px;
+  right: 60px;
+  top: 1080px;
+  text-align: center;
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.acoes-finais {
+  left: 120px;
+  right: 120px;
+  top: 1580px;
+  display: flex;
+  gap: 40px;
+}
+
+.acoes-finais .cta {
+  flex: 1;
+  padding: 0;
+}
+
+/* Animações */
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-22px); }
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes piscar {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes estrela {
+  from { transform: scale(0.2) rotate(-40deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Estrelinhas girando em elipse sobre o capacete. */
+@keyframes estrelinhas {
+  0% { transform: translate(0, -8px) scale(1); }
+  25% { transform: translate(18px, 0) scale(0.9); }
+  50% { transform: translate(0, 8px) scale(0.8); }
+  75% { transform: translate(-18px, 0) scale(0.9); }
+  100% { transform: translate(0, -8px) scale(1); }
+}

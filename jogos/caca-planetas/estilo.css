@@ -216,6 +216,16 @@ body[data-tela="briefing"] .sistema { opacity: 0.3; pointer-events: none; }
 
 @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
 
+/* Logos das instituições (as mesmas do rodapé da LP), na tela inicial de todos os jogos (João, 05/12/2026). */
+.logos-apoio {
+  align-self: center;
+  width: 22rem;
+  height: auto;
+  margin-top: 2rem;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.45));
+}
+
 .coluna-direita {
   position: absolute;
   right: var(--e6);
