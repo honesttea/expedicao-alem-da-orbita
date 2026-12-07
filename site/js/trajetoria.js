@@ -33,9 +33,11 @@ export class Trajetoria {
     this.svg = secao.querySelector(".trajetoria__linha");
     this.caminho = this.svg.querySelector(".trajetoria__caminho");
     this.camadaDosPontos = secao.querySelector(".trajetoria__pontos");
+    // A seção cresce com o número de pontos (CSS), para cada um ter o seu trecho de tela.
+    secao.style.setProperty("--quantidade-de-pontos", atracoes.length);
     this.pontos = atracoes.map((atracao, indice) => ({
       botao: this.criarBotao(atracao, aoEscolherAtracao),
-      fracaoDoCaminho: (indice + 1) / (atracoes.length + 1),
+      fracaoDaAltura: (indice + 1) / (atracoes.length + 1),
     }));
 
     this.redimensionar = this.redimensionar.bind(this);
@@ -66,8 +68,10 @@ export class Trajetoria {
       return { comprimento, altura: this.caminho.getPointAtLength(comprimento).y };
     });
 
+    // Pontos com o mesmo espaço vertical entre si: pelo comprimento da linha, os que caem no trecho
+    // em que o S atravessa a tela ficavam quase na mesma altura.
     for (const ponto of this.pontos) {
-      const posicao = this.caminho.getPointAtLength(this.comprimento * ponto.fracaoDoCaminho);
+      const posicao = this.caminho.getPointAtLength(this.comprimentoAteAAltura(altura * ponto.fracaoDaAltura));
       ponto.alturaNaSecao = posicao.y;
       ponto.botao.style.left = `${posicao.x}px`;
       ponto.botao.style.top = `${posicao.y}px`;

@@ -282,7 +282,7 @@ main {
 /* Trajetória e pontos: a linha nasce logo abaixo da chamada. */
 .trajetoria {
   position: relative;
-  height: 170vh;
+  height: calc(40vh + var(--quantidade-de-pontos, 3) * 50vh);
 }
 
 .trajetoria__linha {
