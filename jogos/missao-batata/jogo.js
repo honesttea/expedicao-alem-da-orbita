@@ -187,7 +187,48 @@ function falar(chave, duracaoSegundos) {
   elementos.balao.style.animation = "";
   elementos.cientista.classList.add("falando");
   temporizadores.onda = setTimeout(() => elementos.cientista.classList.remove("falando"), 2500);
-  if (duracaoSegundos) temporizadores.fala = setTimeout(calar, duracaoSegundos * 1000);
+  narrar([chave]);
+  // Fala curta: o balão some no tempo previsto ou, se a voz ainda estiver falando, quando ela terminar.
+  if (duracaoSegundos) {
+    temporizadores.fala = setTimeout(() => {
+      if (narracaoTocando()) narracao.aoTerminar = () => calar();
+      else calar();
+    }, duracaoSegundos * 1000);
+  }
+}
+
+/* Narração: um único elemento de áudio, que fica liberado para tocar depois do primeiro toque. */
+
+const narracao = { audio: new Audio(), fila: [], aoTerminar: null };
+narracao.audio.addEventListener("ended", tocarProximaNarracao);
+narracao.audio.addEventListener("error", tocarProximaNarracao);
+
+function narrar(chaves) {
+  narracao.fila = [...chaves];
+  narracao.aoTerminar = null;
+  tocarProximaNarracao();
+}
+
+function tocarProximaNarracao() {
+  const chave = narracao.fila.shift();
+  if (!chave) {
+    const aoTerminar = narracao.aoTerminar;
+    narracao.aoTerminar = null;
+    aoTerminar?.();
+    return;
+  }
+  narracao.audio.src = `${config.assets.narracao}${chave}.mp3`;
+  narracao.audio.play().catch(() => {});
+}
+
+function narracaoTocando() {
+  return !narracao.audio.paused && !narracao.audio.ended;
+}
+
+function pararNarracao() {
+  narracao.fila = [];
+  narracao.aoTerminar = null;
+  narracao.audio.pause();
 }
 
 function calar(depoisDeSegundos = 0) {
@@ -1025,6 +1066,7 @@ function mostrarResultado() {
   preencherComDestaques(porId("resultado-mensagem"), textoDaFala(chave));
   porId("resultado-batatas").textContent = total;
   preencherComDestaques(porId("resultado-curiosidade"), textoDaFala("curiosidade"));
+  narrar(["resultadoTitulo", chave, "curiosidade"]);
   elementos.hud.hidden = true;
   elementos.cientista.hidden = true;
   elementos.telaResultado.hidden = false;
@@ -1033,6 +1075,7 @@ function mostrarResultado() {
 /* Fluxo geral */
 
 function limparPartida() {
+  pararNarracao();
   estado.jato = null;
   estado.rega = null;
   estado.etapaAtual = null;

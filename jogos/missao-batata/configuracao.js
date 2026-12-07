@@ -140,6 +140,8 @@ const CONFIGURACAO = {
       tempestade: "assets/fundo-tempestade.jpg",
     },
     logo: "assets/logo-missao-batata.png",
+    // Narração da Cientista: <pasta><chave da fala>.mp3, gerada por ferramentas/narracao. Sem o arquivo, a fala fica só no balão.
+    narracao: "assets/narracao/",
     // Sprites recortados da folha de assets da produtora (05/12/2026), em assets/sprites.
     avatar: "assets/sprites/cientista.png",
     // O saco já vem inclinado, com a boca para a direita, para despejar o adubo.
